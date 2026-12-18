@@ -11,9 +11,9 @@ license: Apache-2.0
 preferred-citation:
   type: generic
   status: preprint
-  version: "v1"
+  version: "v2"
   date-published: "2026-12-18"
-  notes: "Hexagon preprint 2612.03885v1"
+  notes: "Hexagon preprint 2612.03885v2"
   title: "The quadratic cost of a common acyclic phase-type representation"
   authors:
     - family-names: Gerstner
@@ -21,4 +21,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-0572-2408"
   year: 2026
   license: CC-BY-4.0
-  url: "https://hexagonmath.org/2612.03885v1"
+  url: "https://hexagonmath.org/2612.03885v2"

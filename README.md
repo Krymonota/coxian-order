@@ -4,9 +4,7 @@
 
 [Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
 
-[Hexagon preprint 2612.03885v1](https://hexagonmath.org/2612.03885v1) · 18 December 2026
-
-The PDF in this repository is the second version. The link above opens the first version on Hexagon.
+[Hexagon preprint 2612.03885v2](https://hexagonmath.org/2612.03885v2) · 18 December 2026
 
 A job can return to an earlier stage of service. Suppose we want the same
 distribution of completion times in a model that only moves forward.
@@ -127,10 +125,12 @@ the index. Review the summaries and the source revision separately.
 
 Niklas Friedrich Gerstner, *The quadratic cost of a common acyclic
 phase-type representation*,
-[Hexagon 2612.03885v1](https://hexagonmath.org/2612.03885v1), 18 December 2026.
+[Hexagon 2612.03885v2](https://hexagonmath.org/2612.03885v2), 18 December 2026.
 [Citation metadata](CITATION.cff) includes the author's ORCID.
-The [source revision for v1](https://github.com/Krymonota/coxian-order/tree/75edf8968c97dec1c073f1c8c75b02b34aa4b1bf)
+The [source revision for v2](https://github.com/Krymonota/coxian-order/tree/681fb986e29a99e9beae6fa04cb50f0e6fd66649)
 includes the calculations and Lean proofs.
+[Version 1](https://hexagonmath.org/2612.03885v1) and its
+[source revision](https://github.com/Krymonota/coxian-order/tree/75edf8968c97dec1c073f1c8c75b02b34aa4b1bf) remain available.
 
 The paper, figures, TeX and prose are licensed under
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The code is licensed under

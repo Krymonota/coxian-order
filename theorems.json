@@ -6,7 +6,7 @@
     "repository": "https://github.com/Krymonota/coxian-order",
     "revision": "09c69059a755cf76be3071e2c9e18a02fe11cd1a"
   },
-  "verification": "The [formal upper bound](lean/Coxian/Mixtures.lean) starts with the matrix and constructs a common list for all starting distributions. The [path argument](lean/Coxian/PathBound.lean) proves the sharper row estimate. The [formalization record](formalization.yaml) identifies the part of the lower bound proved in Lean. The [calculations](checks/verify.py) cover the finite examples. [Version 1](https://hexagonmath.org/2612.03885v1) contains the original written proof.",
+  "verification": "The [formal upper bound](lean/Coxian/Mixtures.lean) starts with the matrix and constructs a common list for all starting distributions. The [path argument](lean/Coxian/PathBound.lean) proves the sharper row estimate. The [formalization record](formalization.yaml) identifies the part of the lower bound proved in Lean. The [calculations](checks/verify.py) cover the finite examples. The [written proof in version 2](https://hexagonmath.org/2612.03885v2) explains why the transforms determine the absorption laws and gives the residue calculation, limiting construction and matching argument for the lower bound.",
   "results": [
     {
       "id": "common-bound",
