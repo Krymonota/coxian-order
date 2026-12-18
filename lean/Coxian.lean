@@ -1,11 +1,12 @@
-import Coxian.CubicCut
-import Coxian.GreedySerial
+module
+
+public import Coxian.CubicCut
+public import Coxian.Mixtures
 
 /-!
 # Common acyclic representations
 
-The upper bound is expressed in positive rates in
-`Coxian.Greedy.common_serial`. The finite obstruction in
-`Coxian.Cut.extra_count` uses translated nodes, as described
-in the repository README.
+The proof in Greedy.uniform_mixtures_paths starts from the matrix.
+Greedy.common_serial_paths gives the sharper length bound for an
+annihilating list. Cut.extra_count supplies the four-test obstruction.
 -/

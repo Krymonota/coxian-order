@@ -1,4 +1,6 @@
-import Coxian.GreedyBound
+module
+
+public import Coxian.GreedyBound
 
 /-!
 # From a feasible prefix list to normalized serial phase mixtures
@@ -14,7 +16,8 @@ With input −T1 and an injective matrix action, its value at s=0 is 1
 in every coordinate, so all rows of weights are probability vectors.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Greedy
 
 variable {ι : Type*} [Fintype ι]

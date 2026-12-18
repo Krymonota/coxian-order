@@ -1,4 +1,6 @@
-import Coxian.GreedyRows
+module
+
+public import Coxian.GreedyRows
 
 /-!
 # A common ordered nonnegative prefix list for a Metzler matrix
@@ -9,7 +11,8 @@ Both the row-sensitive and dimension-only bounds hold for this same
 list. No assumptions of irreducibility or distinct rates are used.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Greedy
 open scoped Classical
 
@@ -110,7 +113,7 @@ lemma feasible_swap {a b : ℝ} (hab : a ≤ b) (h : Feasible T q (a :: b :: rs)
 lemma feasible_insert {a : ℝ} (h : Feasible T q (a :: rs)) :
     Feasible T q (rs.orderedInsert (· ≥ ·) a) := by
   induction rs generalizing q with
-  | nil => exact h
+  | nil => simpa using h
   | cons b rs ih =>
     rw [List.orderedInsert_cons]
     split
@@ -122,7 +125,7 @@ lemma feasible_insert {a : ℝ} (h : Feasible T q (a :: rs)) :
 lemma feasible_sort (h : Feasible T q rs) :
     Feasible T q (rs.insertionSort (· ≥ ·)) := by
   induction rs generalizing q with
-  | nil => exact h
+  | nil => simpa using h
   | cons a rs ih =>
     obtain ⟨hq, ha, ht⟩ := h
     rw [List.insertionSort_cons]

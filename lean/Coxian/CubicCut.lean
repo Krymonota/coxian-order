@@ -1,5 +1,7 @@
-import Coxian.CutInterpolation
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Coxian.CutInterpolation
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # An exact cubic obstruction for sorted Coxian lists
@@ -14,7 +16,8 @@ The theorem `extra_count` derives |s|−1 ≤ length extras from the four
 nonnegative prefix tests. Its proof is entirely finite.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Cut
 open Finset
 

@@ -1,8 +1,11 @@
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Finite interpolation for a product of real linear factors
@@ -13,7 +16,8 @@ rational-function library is needed. The two main identities are
 `product_sum_zero` and `cauchy_product`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Cut
 open Finset
 

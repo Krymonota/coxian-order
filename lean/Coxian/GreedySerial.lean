@@ -1,4 +1,6 @@
-import Coxian.GreedyPH
+module
+
+public import Coxian.GreedyPH
 
 /-!
 # Common serial representation on the nonnegative Laplace axis
@@ -9,7 +11,8 @@ theorem combines the common-list bound with the normalized weights
 and the unique resolvent identity for every starting state.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Greedy
 
 variable {ι : Type*} [Fintype ι]

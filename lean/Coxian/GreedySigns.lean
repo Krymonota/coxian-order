@@ -1,6 +1,8 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
 
 /-!
 # A finite contact budget for a greedy Coxian step
@@ -15,7 +17,8 @@ Every contact spends one such pair. No perturbation, asymptotics or
 generic nonvanishing hypothesis is needed.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Greedy
 open scoped Classical
 

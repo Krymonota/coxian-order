@@ -1,9 +1,11 @@
-import Coxian.GreedySigns
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.List.Sort
-import Mathlib.Tactic.Ring
+module
+
+public import Coxian.GreedySigns
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.List.Sort
+public import Mathlib.Tactic.Ring
 
 /-!
 # Greedy updates for finite real Metzler matrices
@@ -14,7 +16,8 @@ and the bidiagonal update of each remaining coefficient row are derived
 from these data.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
+
 namespace Coxian.Greedy
 open scoped Classical
 

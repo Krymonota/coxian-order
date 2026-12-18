@@ -140,7 +140,7 @@ it controls all coordinates at once. The proof also gives no lower
 bound on the gaps between rates. The small rational scales in
 the construction are chosen successively for each fixed $n$.
 
-\section*{Code and verification}
+\section*{Code and verification}\label{proof-checks}
 
 The \href{https://github.com/Krymonota/coxian-order}{companion repository
 \texttt{Krymonota/coxian-order}} contains the \TeX{} source, arithmetic
@@ -151,34 +151,44 @@ example, the initial matrices, the coefficient calculations
 and Appendix~\ref{app:seven}. Integer calculations reproduce
 Table~\ref{tab:orders} and Figure~\ref{fig:choices}.
 
-The Lean theorem \texttt{Coxian.Greedy.common\_serial} starts from
-a positive list of rates annihilating the exit column. It gives
-a sorted list with nonnegative normalized weights, the resolvent
-identity and length bounds by the number of negative runs and
-by $d+n\floor{(d-1)/2}$. The theorem
+The formal proof of the upper bound starts with a real matrix
+with nonnegative off-diagonal entries and nonpositive row sums.
+Its characteristic polynomial must split over the reals with all
+roots strictly negative. In the namespace \texttt{Coxian.Greedy},
+\texttt{uniform\_mixtures\_paths} constructs one sorted rate list
+for all initial probability vectors. Each vector has normalized
+nonnegative weights giving its resolvent transform for every
+real argument $s\ge0$. Both length bounds of
+Theorem~\ref{th:upper} hold for that list.
+
+The theorem \texttt{common\_serial\_paths} gives the sharper
+bound \eqref{eq:greedy} from an ordered list annihilating the
+exit column. The formal proof counts off-diagonal jumps before
+exit, so $k$ jumps give $k+1$ holds. The correspondence between
+transforms and absorption laws, and the choice of a least
+denominator, are justified in the paper. For the lower construction,
 \texttt{Coxian.Cut.extra\_count} proves the four-test obstruction
-in Lemma~\ref{lem:cut} after translating all nodes by $1/2$.
-The formal proofs do not cover the spectral reduction, the path
-interpretation, the attachment limits or the matching upper bounds
-for mixtures.
+in Lemma~\ref{lem:cut} after translating the nodes by $1/2$.
+The residue calculation, limiting construction and matching
+argument use the written proof.
 
 The paper, figures and \TeX{} source are licensed under
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 The code is licensed under the
 \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
 
-\paragraph{Contributions and use of AI.}
-I chose to pursue the question of how many states a waiting-time
-model needs. I reviewed intermediate results, directed the work
-as it developed, suggested using Lean and asked for independent
-checks of the proofs and prior literature.
+\paragraph{Contributions and use of AI.}\leavevmode\phantomsection\label{ai-use}%
+I chose to investigate the cost of using a single model for
+several starting states. I asked what this costs in practice, how
+the bounds compare with earlier results and how a reader could
+follow the construction without running the code.
 
-OpenAI Codex, including GPT-6.3 Astra, developed the construction
-and proofs, searched the literature, wrote the code and drafted
-the manuscript. Separate runs of Codex checked the arguments,
-calculations and references.
+OpenAI Codex, including GPT-6.3 Astra, searched the literature,
+developed the construction and proofs, wrote the code and drafted
+the paper. At my request, separate Codex runs checked the
+arguments and extended the formal proof to all starting
+distributions.
 
-I read the final manuscript and understand the main results and
-the ideas behind the proofs. I did not independently verify every
-proof step, calculation or line of Lean code. I take responsibility
-for the paper.
+My review of the paper and its revisions focused on the main
+claims and how the construction works. I did not check the
+derivations or code in detail.
