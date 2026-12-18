@@ -1,0 +1,31 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "th:greedy",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/greedy.tex",
+      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "sha256": "bd5841a89a7cd75b7af398b020b53f86dfaa9f4904503e88af70a91b996afe0c",
+      "location": {
+        "label": "th:greedy"
+      },
+      "title": "A bound from the coefficient rows"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "location": {
+        "module": "Coxian.GreedySerial",
+        "declaration": "Coxian.Greedy.common_serial"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "status": "partial",
+  "note": "The formal result assumes a positive annihilating rate list. It constructs a common sorted rate list with normalized nonnegative weights, proves the resolvent identity, and establishes the separate negative-run and d+n floor((d-1)/2) bounds. The written theorem gives a sharper sum of per-coordinate minima and supplies the spectral and path reductions."
+}

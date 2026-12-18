@@ -2,6 +2,8 @@
 
 [Read the paper](paper.pdf) · [TeX source](paper/main.tex) · [Calculations](checks/verify.py) · [Lean](lean/Statement.lean)
 
+[Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
+
 A job can return to an earlier stage of service. Suppose we want the same
 distribution of completion times in a model that only moves forward.
 How many stages do we need if several types of job must share the rates?
@@ -40,19 +42,26 @@ matchings in Figure 1. The proofs for arbitrary sizes are in the paper.
 
 ## Which part is formal?
 
-[Statement.lean](lean/Statement.lean) lists the two formal results.
+[Statement.lean](lean/Statement.lean) lists the two results checked in Lean.
+The [formalization record](formalization.yaml) explains their assumptions
+and how they relate to the paper.
 
-- [Common representation](lean/Coxian/GreedySerial.lean) starts with a
-  positive ordered list of rates whose polynomial annihilates the exit
-  column. It constructs a common serial list, proves the length bounds
-  and verifies the normalized weights and the resolvent identity.
-- [Four consecutive tests](lean/Coxian/CubicCut.lean) proves the obstruction
-  in Lemma 6.1 after shifting every node by one half. In these coordinates
-  the cubic is the difference of the values of $x(x+1/2)^2$ at the variable
-  and at the shifted cut.
+| Argument in the paper | Lean declaration | Literature Link |
+| --- | --- | --- |
+| [Common representation](paper/greedy.tex) | [`Coxian.Greedy.common_serial`](lean/Coxian/GreedySerial.lean) | [Greedy bound](literature-links/greedy-bound.json) |
+| [Four consecutive tests](paper/lower.tex) | [`Coxian.Cut.extra_count`](lean/Coxian/CubicCut.lean) | [Cut obstruction](literature-links/cut-obstruction.json) |
 
-The spectral reduction, the passage from chains to lists, the limits in
-the construction and the matching argument remain in the written proof.
+The first proof starts from a positive ordered list of rates whose
+polynomial annihilates the exit column. It constructs a common serial
+list, verifies the normalized weights and the resolvent identity, and
+proves two length bounds. The sharper bound that takes a minimum in
+each row uses an additional path argument in the paper.
+
+The second proof gives the four-test obstruction in Lemma 6.1 after
+shifting every node by one half. The written proof derives the residue
+formula used in those tests. The spectral reduction, the passage from
+chains to lists, the limits in the construction and the matching argument
+also remain in the written proof.
 
 Install [elan](https://lean-lang.org/install/) and run
 
@@ -87,6 +96,30 @@ For a tagged version, check out that tag and run
 The script writes a source ZIP, a PDF built from that ZIP and their
 checksums to `dist/<tag>/`. The ZIP contains only the TeX files.
 The PDF links to the exact commit. The script publishes nothing.
+
+## Using the theorem index
+
+The [guide](THEOREMS.md) is ready to read. To find the original TeX
+or try a case before seeing its answer, use [theorems.json](https://www.npmjs.com/package/@krymonota/theorems-json)
+with Node.js 24 or later.
+
+```sh
+npm install --global --ignore-scripts @krymonota/theorems-json@1.0.0
+theorems list --locate
+theorems cases exact-family --questions-only
+theorems cases exact-family
+```
+
+After editing [the index](theorems.json), rebuild the guide and run
+the same check as the [GitHub Action](.github/workflows/check.yml).
+
+```sh
+theorems render > THEOREMS.md
+theorems check --guide THEOREMS.md --complete
+```
+
+The check compares each theorem with the local TeX and the guide with
+the index. Review the summaries and the source revision separately.
 
 ## Citation and licenses
 

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "lem:cut",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/lower.tex",
+      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "sha256": "44a699646f968f0c1c523277c79b008636ccc9457e593e7cb07d22af19e69b4f",
+      "location": {
+        "label": "lem:cut"
+      },
+      "title": "The cut at rho"
+    },
+    {
+      "type": "latex",
+      "uri": "../paper/lower.tex",
+      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "sha256": "44a699646f968f0c1c523277c79b008636ccc9457e593e7cb07d22af19e69b4f",
+      "location": {
+        "label": "eq:cut"
+      },
+      "title": "Residue formula in the proof of the cut lemma"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "location": {
+        "module": "Coxian.CubicCut",
+        "declaration": "Coxian.Cut.extra_count"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "lemma",
+  "status": "partial",
+  "note": "The formal theorem establishes the four-test obstruction for the shifted cubic, after translating each node by 1/2. It assumes the residue weights, four nonnegative tests and the shifted cut conditions. The written proof derives those hypotheses and identifies the number of remaining true roots."
+}

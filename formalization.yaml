@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Coxian order
+  description: >
+    Lean formalization of two arguments used in the paper on common
+    acyclic phase-type representations.
+  authors:
+    - Niklas Friedrich Gerstner
+  responsible_maintainers:
+    - Niklas Friedrich Gerstner
+  license: Apache-2.0
+
+sources:
+  - title: The quadratic cost of a common acyclic phase-type representation
+    authors:
+      - Niklas Friedrich Gerstner
+    id: https://github.com/Krymonota/coxian-order/tree/b64c4f44fc92e16424c21e49514e1666d6ea729e/paper
+    type: manuscript
+    location: "Theorem labelled th:greedy and Lemma labelled lem:cut"
+    relationship: formalizes
+    note: >
+      The formalization covers parts of these two results. See the alignment
+      entries for the scope of each.
+    license: CC-BY-4.0
+
+classification:
+  msc2020:
+    - 60J27
+    - 60E05
+    - 93B20
+
+status:
+  scope: >
+    The Lean development covers the greedy shared-rate construction under
+    an assumed positive annihilating rate list and the four-test obstruction
+    after fixing the residue representation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Coxian.Greedy.common_serial
+      file: lean/Coxian/GreedySerial.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: Coxian.Cut.extra_count
+      file: lean/Coxian/CubicCut.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - GPT-6.3 Astra
+      framework: OpenAI Codex
+      tool_setup: Lean 4 and Mathlib
+      prompting_notes: >
+        The manuscript records that Codex developed the construction and
+        proofs and wrote the code under the author's direction. The author
+        reviewed intermediate results, suggested using Lean and requested
+        separate checks.
+  notes: >
+    The model list names a model documented in the manuscript. The full
+    model sequence and individual run durations are not recorded here.
+
+fidelity:
+  divergences: >
+    The greedy result assumes the annihilating rate list and proves a bound
+    from negative runs and a separate bound by d+n floor((d-1)/2). The written
+    theorem gives a sharper sum of per-coordinate minima using the shortest
+    absorption paths. The four-test result uses shifted nodes and assumes
+    the residue formula and nonnegative tests. The spectral reduction,
+    path interpretation, attachment limits and matching bounds are handled
+    in the written proof.
+
+review:
+  status: agent-reviewed
+  notes: >
+    The manuscript documents separate Codex runs checking arguments,
+    calculations and references. The repository has an executable Lean
+    build, replay and axiom-report check in tools/check_lean.py. The
+    review status describes these checks and makes no claim of external
+    peer review or comprehensive human verification.
+
+alignment:
+  statements:
+    - source: "paper/greedy.tex, th:greedy"
+      lean: Coxian.Greedy.common_serial
+      module: Coxian.GreedySerial
+      status: partial
+      note: >
+        Establishes a common sorted serial list, normalized nonnegative
+        weights, the resolvent identity and two length bounds under the
+        annihilating-list hypothesis.
+    - source: "paper/lower.tex, lem:cut and eq:cut"
+      lean: Coxian.Cut.extra_count
+      module: Coxian.CubicCut
+      status: partial
+      note: >
+        Proves the four-test obstruction in the proof of the cut lemma
+        after shifting each node by 1/2. The paper derives the residue
+        representation and identifies the number of remaining true roots.

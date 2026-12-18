@@ -20,6 +20,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check theorem statements and the reading guide
+        uses: Krymonota/theorems.json@0dce600b24485f4f8bdba843d2f15c8df593db7a # v1.0.0
+        with:
+          guide: THEOREMS.md
+          complete: "true"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.15.3'
