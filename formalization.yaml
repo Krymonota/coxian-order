@@ -16,13 +16,14 @@ sources:
   - title: The quadratic cost of a common acyclic phase-type representation
     authors:
       - Niklas Friedrich Gerstner
-    id: https://github.com/Krymonota/coxian-order/tree/b64c4f44fc92e16424c21e49514e1666d6ea729e/paper
-    type: manuscript
+    id: https://hexagonmath.org/2612.03885v1
+    type: preprint
     location: "Theorem labelled th:greedy and Lemma labelled lem:cut"
     relationship: formalizes
     note: >
       The formalization covers parts of these two results. See the alignment
-      entries for the scope of each.
+      entries for the scope of each. The source revision is
+      b64c4f44fc92e16424c21e49514e1666d6ea729e.
     license: CC-BY-4.0
 
 classification:

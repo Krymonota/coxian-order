@@ -135,4 +135,4 @@ A matched start can force the cost of its group at a designated state. Matching 
 
 ## What was checked
 
-The [Lean proofs](lean/Statement.lean) cover the greedy construction under an annihilating-list hypothesis and the four-test obstruction after the residue reduction. The [formalization record](formalization.yaml) explains where the written argument enters. The [calculations](checks/verify.py) verify finite examples and identities.
+The [preprint](https://hexagonmath.org/2612.03885v1) proves the four results. The [Lean proofs](lean/Statement.lean) cover the greedy construction under an annihilating-list hypothesis and the four-test obstruction after the residue reduction. The [formalization record](formalization.yaml) explains where the written argument enters. The [calculations](checks/verify.py) verify finite examples and identities.

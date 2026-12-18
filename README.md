@@ -4,6 +4,8 @@
 
 [Theorems and proof ideas](THEOREMS.md) · [Machine-readable index](theorems.json)
 
+[Hexagon preprint 2612.03885v1](https://hexagonmath.org/2612.03885v1) · 18 December 2026
+
 A job can return to an earlier stage of service. Suppose we want the same
 distribution of completion times in a model that only moves forward.
 How many stages do we need if several types of job must share the rates?
@@ -124,9 +126,11 @@ the index. Review the summaries and the source revision separately.
 ## Citation and licenses
 
 Niklas Friedrich Gerstner, *The quadratic cost of a common acyclic
-phase-type representation*, manuscript, 2026.
+phase-type representation*,
+[Hexagon 2612.03885v1](https://hexagonmath.org/2612.03885v1), 18 December 2026.
 [Citation metadata](CITATION.cff) includes the author's ORCID.
-When citing a calculation, also give the Git revision.
+The [source revision for v1](https://github.com/Krymonota/coxian-order/tree/75edf8968c97dec1c073f1c8c75b02b34aa4b1bf)
+includes the calculations and Lean proofs.
 
 The paper, figures, TeX and prose are licensed under
 [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The code is licensed under

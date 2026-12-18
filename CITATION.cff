@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript. To identify a computation, include the Git revision."
+message: "Please cite the Hexagon preprint. To identify a computation, include the Git revision."
 type: software
 title: "Proofs and calculations for The quadratic cost of a common acyclic phase-type representation"
 authors:
@@ -9,7 +9,11 @@ authors:
 repository-code: "https://github.com/Krymonota/coxian-order"
 license: Apache-2.0
 preferred-citation:
-  type: unpublished
+  type: generic
+  status: preprint
+  version: "v1"
+  date-published: "2026-12-18"
+  notes: "Hexagon preprint 2612.03885v1"
   title: "The quadratic cost of a common acyclic phase-type representation"
   authors:
     - family-names: Gerstner
@@ -17,4 +21,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0003-0572-2408"
   year: 2026
   license: CC-BY-4.0
-  url: "https://github.com/Krymonota/coxian-order"
+  url: "https://hexagonmath.org/2612.03885v1"
