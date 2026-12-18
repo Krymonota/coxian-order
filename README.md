@@ -6,6 +6,8 @@
 
 [Hexagon preprint 2612.03885v1](https://hexagonmath.org/2612.03885v1) · 18 December 2026
 
+The PDF in this repository is the second version. The link above opens the first version on Hexagon.
+
 A job can return to an earlier stage of service. Suppose we want the same
 distribution of completion times in a model that only moves forward.
 How many stages do we need if several types of job must share the rates?
@@ -44,26 +46,23 @@ matchings in Figure 1. The proofs for arbitrary sizes are in the paper.
 
 ## Which part is formal?
 
-[Statement.lean](lean/Statement.lean) lists the two results checked in Lean.
-The [formalization record](formalization.yaml) explains their assumptions
-and how they relate to the paper.
+The Lean proof starts with a matrix. It gives one sorted list of rates
+for every starting distribution. For each distribution the same weights
+work at every nonnegative argument of the Laplace transform.
 
-| Argument in the paper | Lean declaration | Literature Link |
+| Argument in the paper | Lean proof | Literature Link |
 | --- | --- | --- |
-| [Common representation](paper/greedy.tex) | [`Coxian.Greedy.common_serial`](lean/Coxian/GreedySerial.lean) | [Greedy bound](literature-links/greedy-bound.json) |
-| [Four consecutive tests](paper/lower.tex) | [`Coxian.Cut.extra_count`](lean/Coxian/CubicCut.lean) | [Cut obstruction](literature-links/cut-obstruction.json) |
+| [Upper bounds for every start](paper/intro.tex) | [States](lean/Coxian/FromMatrix.lean) and [mixtures](lean/Coxian/Mixtures.lean) | [Uniform bound](literature-links/uniform-upper.json) |
+| [Bound from the coefficient rows](paper/greedy.tex) | [Construction](lean/Coxian/GreedySerial.lean) and [shortest paths](lean/Coxian/PathBound.lean) | [Greedy bound](literature-links/greedy-bound.json) |
+| [Four consecutive tests](paper/lower.tex) | [Four-test obstruction](lean/Coxian/CubicCut.lean) | [Cut obstruction](literature-links/cut-obstruction.json) |
 
-The first proof starts from a positive ordered list of rates whose
-polynomial annihilates the exit column. It constructs a common serial
-list, verifies the normalized weights and the resolvent identity, and
-proves two length bounds. The sharper bound that takes a minimum in
-each row uses an additional path argument in the paper.
-
-The second proof gives the four-test obstruction in Lemma 6.1 after
-shifting every node by one half. The written proof derives the residue
-formula used in those tests. The spectral reduction, the passage from
-chains to lists, the limits in the construction and the matching argument
-also remain in the written proof.
+The matrix must have nonnegative off-diagonal entries, nonpositive row
+sums and real, strictly negative eigenvalues. The paper explains how
+the transform identity gives equality of absorption laws and how to
+choose a least denominator. For the lower bound, Lean starts after the
+residue reduction. The construction by limits and the matching argument
+are on paper. The [formalization record](formalization.yaml) gives the
+assumptions of each result.
 
 Install [elan](https://lean-lang.org/install/) and run
 
@@ -73,10 +72,11 @@ python3 tools/check_lean.py
 ```
 
 The first command downloads dependencies for Lean 4.37.0. The second
-builds the proofs, replays the eight modules with `leanchecker` and
-checks that the two statements use only `propext`, `Classical.choice`
-and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json) records
-the dependency revisions.
+builds the proofs, replays all 12 library modules with `leanchecker` and
+checks the axioms of the five statements listed in
+[Statement.lean](lean/Statement.lean). They use only `propext`,
+`Classical.choice` and `Quot.sound`. The [Lake manifest](lean/lake-manifest.json)
+records the dependency revisions.
 
 ## Rebuilding the paper
 

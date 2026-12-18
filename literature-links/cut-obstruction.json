@@ -5,7 +5,7 @@
     {
       "type": "latex",
       "uri": "../paper/lower.tex",
-      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
       "sha256": "44a699646f968f0c1c523277c79b008636ccc9457e593e7cb07d22af19e69b4f",
       "location": {
         "label": "lem:cut"
@@ -15,7 +15,7 @@
     {
       "type": "latex",
       "uri": "../paper/lower.tex",
-      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
       "sha256": "44a699646f968f0c1c523277c79b008636ccc9457e593e7cb07d22af19e69b4f",
       "location": {
         "label": "eq:cut"
@@ -27,7 +27,7 @@
     {
       "type": "lean",
       "uri": "../lean",
-      "version": "b64c4f44fc92e16424c21e49514e1666d6ea729e",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
       "location": {
         "module": "Coxian.CubicCut",
         "declaration": "Coxian.Cut.extra_count"

@@ -4,9 +4,9 @@
   "title": "The quadratic cost of a common acyclic phase-type representation",
   "document": {
     "repository": "https://github.com/Krymonota/coxian-order",
-    "revision": "b64c4f44fc92e16424c21e49514e1666d6ea729e"
+    "revision": "09c69059a755cf76be3071e2c9e18a02fe11cd1a"
   },
-  "verification": "The [preprint](https://hexagonmath.org/2612.03885v1) proves the four results. The [Lean proofs](lean/Statement.lean) cover the greedy construction under an annihilating-list hypothesis and the four-test obstruction after the residue reduction. The [formalization record](formalization.yaml) explains where the written argument enters. The [calculations](checks/verify.py) verify finite examples and identities.",
+  "verification": "The [formal upper bound](lean/Coxian/Mixtures.lean) starts with the matrix and constructs a common list for all starting distributions. The [path argument](lean/Coxian/PathBound.lean) proves the sharper row estimate. The [formalization record](formalization.yaml) identifies the part of the lower bound proved in Lean. The [calculations](checks/verify.py) cover the finite examples. [Version 1](https://hexagonmath.org/2612.03885v1) contains the original written proof.",
   "results": [
     {
       "id": "common-bound",

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mathlib-initiative/literature-links/e749ebaeb6ae73605f846eb7594b85bbdfd979e6/schema/companion.schema.json",
+  "id": "th:upper",
+  "subject": [
+    {
+      "type": "latex",
+      "uri": "../paper/intro.tex",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
+      "sha256": "260df1b395a7cf633281590ac6dae10b9a08d6da39da6d96dcedebd0e61f5e4e",
+      "location": {
+        "label": "th:upper"
+      },
+      "title": "Uniform upper bound"
+    }
+  ],
+  "object": [
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
+      "location": {
+        "module": "Coxian.FromMatrix",
+        "declaration": "Coxian.Greedy.uniform_resolvent_paths"
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "../lean",
+      "version": "09c69059a755cf76be3071e2c9e18a02fe11cd1a",
+      "location": {
+        "module": "Coxian.Mixtures",
+        "declaration": "Coxian.Greedy.uniform_mixtures_paths"
+      }
+    }
+  ],
+  "relation": "relatedMatch",
+  "kind": "theorem",
+  "status": "partial",
+  "note": "The two matrix results give both length bounds. First one obtains probability weights for each state, then for every initial distribution. The resulting transform identity holds for all nonnegative arguments. The paper identifies the corresponding absorption laws."
+}

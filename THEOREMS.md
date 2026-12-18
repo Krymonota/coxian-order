@@ -135,4 +135,4 @@ A matched start can force the cost of its group at a designated state. Matching 
 
 ## What was checked
 
-The [preprint](https://hexagonmath.org/2612.03885v1) proves the four results. The [Lean proofs](lean/Statement.lean) cover the greedy construction under an annihilating-list hypothesis and the four-test obstruction after the residue reduction. The [formalization record](formalization.yaml) explains where the written argument enters. The [calculations](checks/verify.py) verify finite examples and identities.
+The [formal upper bound](lean/Coxian/Mixtures.lean) starts with the matrix and constructs a common list for all starting distributions. The [path argument](lean/Coxian/PathBound.lean) proves the sharper row estimate. The [formalization record](formalization.yaml) identifies the part of the lower bound proved in Lean. The [calculations](checks/verify.py) cover the finite examples. [Version 1](https://hexagonmath.org/2612.03885v1) contains the original written proof.
