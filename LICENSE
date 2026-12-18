@@ -1,0 +1,16 @@
+The quadratic cost of a common acyclic phase-type representation
+Niklas Friedrich Gerstner, 2026
+
+The paper, its TeX source, the figures and the accompanying prose are
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+The full terms are in LICENSES/CC-BY-4.0.txt.
+https://creativecommons.org/licenses/by/4.0/
+
+The Lean proofs, Python programs, build scripts and workflow files are
+licensed under the Apache License, Version 2.0 (Apache-2.0). This includes
+the original code in lean/, checks/, tools/ and .github/workflows/.
+The full terms are in LICENSES/Apache-2.0.txt.
+https://www.apache.org/licenses/LICENSE-2.0
+
+These licenses cover the rights the contributor can grant. Third-party
+material and external dependencies retain their own licenses.

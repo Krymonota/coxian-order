@@ -1,0 +1,162 @@
+\section{Adding three states at a time}\label{sec:construction}
+
+We construct the family of Theorem~\ref{th:profile} in groups.
+The initial group has four, five or six states. Each new group
+has three states on a faster time scale than all the earlier ones.
+The group added at size $n$ has cost $t_n$ from \eqref{eq:cost}.
+The cost counts extra stages, beyond the $n$ true poles.
+
+Suppose that different jobs can enter different parts of a service
+system. For each start $i$, let $\mathcal S_i$ be a nonempty set
+of groups. The start can mix states in these groups in any proportions.
+Draw an edge from $i$ to each group in $\mathcal S_i$. A
+\emph{matching} chooses edges so that no two use the same start
+or the same group. Write $M$ for the largest sum of costs of the
+matched groups. A start or group may go unmatched.
+
+\begin{theorem}[Different restrictions on each start]\label{th:groups}
+The matrices $T_n$ can be chosen so that for every $p\ge1$ and
+every choice of $\mathcal S_1,\ldots,\mathcal S_p$,
+\[
+ \max_{\alpha_1,\ldots,\alpha_p} L_{T_n}(\alpha_1,\ldots,\alpha_p)
+                  =n+M ,
+\]
+where $\alpha_i$ is supported on the states in $\mathcal S_i$.
+There is one designated state in each group. To attain the maximum,
+take a matching of weight $M$ and start each matched row at the
+designated state in its group. The other rows can start anywhere
+allowed.
+\end{theorem}
+
+When all starts have the same choices, $M$ is the sum of the $p$
+largest available costs, or of all the costs if there are fewer
+than $p$. This gives \eqref{eq:profile} when every group is allowed.
+With different choices, allowing one more group for a single
+start can change the answer from 80 to 100, as in
+Figure~\ref{fig:choices}.
+
+\input{matching}
+
+\subsection{Working before normalization}
+
+In the construction we number coordinates from zero, so that a
+coordinate's index is the first degree at which it can contribute.
+Let $e_i$ denote the corresponding unit column. We use an irreducible
+matrix $H$ with nonnegative off-diagonal entries and simple negative
+eigenvalues. The first subdiagonal is positive and all entries below
+it vanish. Put
+\[
+        G_H(z)=(zI-H)^{-1}e_0,\qquad
+        h=G_H(0),\qquad S=\diag(h).
+\]
+Each $h_i>0$, by integrating the nonnegative semigroup and using
+irreducibility. Then $T=S^{-1}HS$ is a transient subgenerator and
+$-T\one=S^{-1}e_0$. Its transform column is $S^{-1}G_H$.
+Thus we may prove sign assertions for arbitrary nonnegative rows
+acting on $G_H$. Positive diagonal rescaling and normalization of
+a nonzero row preserve its support and all these signs. Rational
+matrices $H$ give rational subgenerators.
+
+Let $D_H(z)=\det(zI-H)$. Write $(G_H)_i=N_i/D_H$ without cancelling
+factors. In size $n$ the polynomial $N_i$ has degree $n-1-i$ and
+positive leading coefficient. In fact $(H^j e_0)_i$ first becomes
+nonzero at $j=i$, when it is the product of the first $i$
+subdiagonal entries. In particular the last transform has constant
+positive numerator and needs exactly the $n$ true nodes, the roots
+of $D_H$. This last-coordinate law is the familiar passage time
+along a skip-free chain~\cite{BS,Fill}. The extra costs will come
+from other coordinates.
+
+\subsection{The attachment}
+
+Suppose the previous matrix $B$ has size $m\ge4$, determinant
+$R_0(z)=\det(zI-B)$ and last transform $\kappa/R_0(z)$.
+Put $n=m+3$ and choose a small rational $\delta>0$. Use the constants
+\[
+ c=\tfrac12,\qquad \tau=\delta^{m+1},\qquad a=\tau/4,\qquad
+ k=\begin{cases}1&m\text{ even},\\0&m\text{ odd}.\end{cases}
+\]
+Prepend a group of three, called the head, by taking
+\begin{equation}\label{eq:attachment}
+ H=\begin{pmatrix}
+ A & (\delta^2/\kappa)\,e_k e_{m-1}\T\\
+ e_0 e_2\T & \delta B
+ \end{pmatrix},\qquad
+ A=\begin{pmatrix}
+ -c&0&a\\
+ 1&-1&0\\
+ 0&1&-1
+ \end{pmatrix}.
+\end{equation}
+The two rectangular blocks each have a single nonzero entry.
+The bottom left one passes the third head coordinate to the first
+old coordinate in column multiplication. The top right one returns
+the last old coordinate to the head. This preserves irreducibility,
+the positive subdiagonal and the zeros below it.
+
+Write
+\[
+ \begin{split}
+ R(z)&=\delta^m R_0(z/\delta),\qquad
+ Q_0(z)=(z+1)^2(z+c),\qquad Q(z)=Q_0(z)-a,\\
+ P(z)&=\begin{cases}z+c&m\text{ even},\\1&m\text{ odd}.\end{cases}
+ \end{split}
+\]
+Let $D$ denote $D_H$ at this step. Block elimination gives
+\begin{align}
+ D&=QR-\tau P,\label{eq:det}\\
+ (G_H)_2&=R/D,\qquad (G_H)_1=(z+1)R/D,\notag\\
+ (G_H)_0&=\big((z+1)^2R-\one_{\{m\ {\rm even}\}}\tau\big)/D,\notag\\
+ (G_H)_{3+i}&=\delta^{m-1}N_i(z/\delta)/D
+                               \quad(0\le i<m),\label{eq:oldres}
+\end{align}
+where the $N_i$ are the old numerator polynomials for $B$.
+Indeed, writing $g=(G_H)_2$, the old coordinates are
+$(zI-\delta B)^{-1}e_0g$. Their last entry is
+$\kappa\delta^{m-1}g/R$. The feedback therefore adds $\tau g/R$
+to head equation $k$, giving the formulas above. Equivalently,
+the Schur complement has determinant $Q-\tau P/R$.
+In particular the new last numerator is $\kappa\delta^{m-1}$.
+
+\begin{lemma}[Two sets of roots]\label{lem:roots}
+For all sufficiently small $\delta$, the roots of $D$ are simple
+and negative. Three fast roots tend to $-1,-1,-c$. The other roots
+are $s_i=\delta x_i$ with $x_i\to\mu_i$, where
+$\mu_1<\cdots<\mu_m$ are the old roots of $R_0$.
+The cubic $Q$ has a single real root $\rho>-c$. The number of
+true roots below $\rho$ is two for even $m$ and three for odd $m$.
+\end{lemma}
+
+\begin{proof}
+At $z=-1$,
+$D(-1)/\tau\to-(-1)^m/4-P(-1)$, positive for even $m$ and
+negative for odd $m$. At $-9/8$ and $-7/8$ the signs are opposite
+to that at $-1$. There is another sign change between $-5/8$
+and $-3/8$. On bounded $x$ intervals,
+$\delta^{-m}D(\delta x)\to cR_0(x)$ uniformly. Small disjoint
+intervals about the old roots give the other $m$ sign changes.
+These account for the full degree, and convergence follows from
+the limiting polynomials.
+
+The polynomial $Q_0$ is nonpositive up to $-c$ and strictly increasing
+thereafter. Thus $Q$ has one real root $\rho$, which tends to $-c$
+from the right. Since $D(\rho)=-\tau P(\rho)<0$, comparison with
+the sign $(-1)^{m+1}$ at $-5/8$ places the third fast root above
+$\rho$ for even $m$ and below it for odd $m$.
+\end{proof}
+
+Designate coordinate zero in the initial group, and in each new head
+designate coordinate zero for even $m$ and coordinate two for odd
+$m$. At every root $r$ of $D$ the residue for the new designated
+coordinate is
+\begin{equation}\label{eq:chosen}
+             \frac{\tau}{Q(r)D'(r)}
+             \begin{cases}a&m\text{ even},\\ 1&m\text{ odd}.\end{cases}
+\end{equation}
+This follows by substituting $R(r)=\tau P(r)/Q(r)$ in
+\eqref{eq:det} and the formulas below it. In particular this
+coordinate sees every pole. An old designated coordinate that
+saw all its old poles also sees every new one. Its numerator
+in \eqref{eq:oldres} is nonzero at the slow poles by continuity,
+and at the fast ones because $r/\delta\to-\infty$.
+Appendix~\ref{app:seeds} verifies the initial case.

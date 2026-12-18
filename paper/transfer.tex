@@ -1,0 +1,334 @@
+\section{How to lift lists from the old matrix}\label{sec:transfer}
+
+To prove the matching upper bound, we must handle a start that
+puts an arbitrarily small amount of mass on a new group. A separate
+list for each coordinate would overcount such a start. The next
+two sections construct a finite choice of lists for each matrix.
+The choice may depend on the weights. The matrix and its time scales
+are fixed before the weights are specified.
+
+\subsection{The induction statements}
+
+For a matrix $H$ of size $n$ we continue to use zero-based coordinates.
+Call a list \emph{strict for a row} $w\ge0$ with margin $\eta>0$ if
+it contains all true poles, all extras are strictly below the largest
+pole, and at every tested degree $j$,
+\begin{equation}\label{eq:margin}
+             wP_j(H)e_0\ \ge\ \eta\sum_{0\le i\le j}w_i .
+\end{equation}
+Sums over coordinates always stop at the last available index.
+Only weights that can have reached the exit by this degree occur
+on the right. All lists used for a fixed matrix will be drawn from
+a finite collection, with one positive margin for the indicated
+choices of rows. The margin can depend on the matrix.
+We prove the following properties together.
+
+\begin{enumerate}
+\item For every family of allowed sets $\mathcal S_i$ and rows
+supported as in Theorem~\ref{th:groups}, one can choose a list
+strict for all the rows with at most $M$ extras. The same finite
+collection of lists works for all family sizes.
+\item A single row supported on indices at least $r$, $0\le r<n$,
+can use a strict list of length at most
+\begin{equation}\label{eq:scalar}
+                U(n,r)=\min\{n+t_n,\ 2n-1-r\}.
+\end{equation}
+\item On the list of true poles alone, every reachable entry
+$(P_j(H)e_0)_i$, $i\le j$, is strictly positive through degree
+$1+(n\bmod 2)$.
+\end{enumerate}
+
+We call the third condition the initial sign condition.
+Appendix~\ref{app:seeds} proves all three properties at sizes
+four, five and six. In these sizes there is only one group, so
+a single list strict for every coordinate gives the first property.
+
+Inserting finitely many fixed extras strictly below the final pole
+preserves \eqref{eq:margin}, possibly with a smaller margin.
+By \eqref{eq:insert} every previously tested degree keeps at least
+its old value. At the new last test, the old last coefficient is
+multiplied by the distance from the inserted node to the final pole.
+At that degree all coordinates already occur on the right of
+\eqref{eq:margin}. Sorting adjacent inversions likewise preserves
+the bound.
+
+\subsection{Fast extras}
+
+Return to the step $n=m+3$ in \eqref{eq:attachment}. Write
+$t=t_n$, an even integer at least four, and $\gamma=3/4$.
+Every new list starts with all three true fast poles and $h$
+additional fast nodes, followed by slow nodes. The product $E$
+of the extra fast factors will be one of
+\begin{equation}\label{eq:options}
+ (z+\gamma)^h\quad (h\ge0),\qquad
+ E_h(z)=Q_0(z)(z+\gamma)^{h-3}\quad (3\le h\le m-1),\qquad E_*(z).
+\end{equation}
+Only finitely many $h$ will be used. The first choice includes the
+empty product. The second matches the cubic up to the small constant
+$a$. The last one will protect the head even when there is almost
+no mass on old states.
+
+\begin{lemma}\label{lem:sharp}
+There is a monic polynomial $E_*$ of degree $t$ with all roots
+strictly below $-c$ such that the Taylor coefficients of $E_*/Q_0$
+at zero are strictly positive through degree $m-1$.
+\end{lemma}
+
+\begin{proof}
+Set $l=t-4$, $j_0=t-2$,
+$\beta=4(j_0+1-5/8-4l)$ and $\omega=3/2^{j_0}$.
+For a small positive parameter $\theta$ take
+\begin{equation}\label{eq:sharp}
+\begin{split}
+ E_*(z)={}&(z+1-\theta)(z+1+2\theta)
+              (z+1+2\theta+\beta\theta^2)\\
+          &{}\cdot(z+c+\omega\theta^3)(z+\gamma)^l .
+\end{split}
+\end{equation}
+At $\theta=0$ the quotient is $(z+1)(z+\gamma)^l$, so the coefficients
+up to degree $t-3$ stay positive. For the next three, write the
+proper part of the quotient as
+\[
+             \frac{A_1}{(z+1)^2}+\frac{A_2}{z+1}+\frac{A_3}{z+c}.
+\]
+With $J=4\theta^3(1/4)^l$, evaluation at $-1$ and $-c$ gives
+\[
+ \frac{A_1}{J}\to-1,\qquad
+ \frac{A_2}{A_1}=\frac{E_*'(-1)}{E_*(-1)}-\frac1{c-1}
+            \to-\frac{\beta}{4}-4l,\qquad
+ \frac{A_3}{J}\to\frac{\omega}{8}.
+\]
+For the middle limit, the first three factors contribute
+$-1/\theta+1/(2\theta)+1/(2\theta+\beta\theta^2)\to-\beta/4$.
+For $k\ge j_0$ the polynomial part contributes zero, so
+\[
+ \frac{[z^k](E_*/Q_0)}{J}\ \longrightarrow\
+ (-1)^k\left[-(k+1)+\frac{\beta}{4}+4l+\frac{\omega}{8}2^{k+1}\right].
+\]
+The three values starting at $j_0$ are $1/8,1/8,3/8$.
+Since $m-1\le t$, these suffice. Fix $\theta$ small enough for all
+these signs and for the root locations before choosing $\delta$.
+\end{proof}
+
+\subsection{Tests before the last fast factor}
+
+For these tests use the following order before sorting. Take the
+two fast roots near $-1$, then the factors of $E$, then the fast
+root near $-c$. For $E_h$ put its factor $z+c$ last among the
+extras. At degrees zero and one the reachable entries are positive.
+After two factors the head column tends to
+\[
+                 \big((1-c)^2,\,1-c,\,1\big)\T ,
+\]
+which is an eigenvector of the limiting head matrix for $-c$.
+Further factors with roots strictly below $-c$ preserve strict
+positivity in the limit. In particular the initial sign condition
+holds for the new matrix on its true list.
+
+The one delicate step is the factor $z+c$ in $E_h$. At the
+prefix ending there, commute factors to use the exact identity
+\begin{equation}\label{eq:identity}
+        (H+I)^2(H+cI)e_0=a e_0+e_3 .
+\end{equation}
+Indeed, the three successive columns are $e_1,e_2,a e_0+e_3$.
+There are $h-1<m$ other factors in this prefix. Starting at $e_3$
+requires $m$ steps to return to the head through the last old
+coordinate. Thus the head is exactly $a$ times the head obtained
+from $e_0$ with the remaining factors. That column is strictly
+positive there by the preceding limit.
+
+For the old coordinates keep the original order of multiplication.
+Each fast node $y$ makes $\delta B-yI$ nonnegative with positive
+diagonal for small $\delta$. The incoming third head coordinate is
+nonnegative, and each old coordinate becomes strictly positive
+as soon as its index is reached. This proves \eqref{eq:margin}
+for all tests before completing the fast factors, at fixed small
+$\delta$, by taking a minimum over finitely many positive entries.
+Sorting can be left until the entire list has been checked.
+
+\subsection{Transporting the slow list}
+
+Mark one occurrence of each true pole $\mu_l$ on a given old list.
+Replace these poles by the $x_l=s_l/\delta$ of Lemma~\ref{lem:roots},
+keep its extras in the old units, sort, then multiply all nodes by
+$\delta$. Because the old collection is finite and its extras
+are strictly below $\mu_m$, the last slow node is the largest true
+pole for small $\delta$. Ties in the old list are harmless since
+sorting is continuous in the entries. Denote the first $j$ slow
+factors by $S_j(z)=\delta^j P_{j,\delta}(z/\delta)$, where
+$P_{j,\delta}\to P_j$ for the old prefix polynomial $P_j$.
+
+Write a row on the new system as $(u_0,u_1,u_2,v_0,\ldots,v_{m-1})$.
+After the fast factors and $j$ slow factors, the coefficient has
+the form
+\begin{equation}\label{eq:split}
+                   T_j+\sum_{i=0}^{m-1} v_i F_{ij}.
+\end{equation}
+Here $T_j$ is the combined head contribution and $F_{ij}$ is the
+contribution of unit mass at old coordinate $i$.
+The index $j$ ranges from zero to one less than the slow list length.
+In the rest of the proof $c_1,C_2$ denote positive bounds that may
+vary between occurrences. They are independent of the weights and
+of sufficiently small $\delta$ over the finite choices under discussion.
+
+\begin{lemma}[Old coordinates]\label{lem:old}
+For $h=\deg E$ one has
+\begin{align}
+ |F_{ij}|&\le C_2\delta^{\max(i,j)},&
+ F_{ij}&=0\quad\text{if }i>j+h,\label{eq:oldabs}\\
+ F_{ij}&\ge c_1\delta^i\quad\text{if }j\le i\le j+h .\notag
+\end{align}
+If the old list is strict with a common margin for a given row $v$,
+then
+\begin{equation}\label{eq:oldprotect}
+ \sum_i v_i F_{ij}\ \ge\
+ c_1\delta^j\sum_{i\le j}v_i+
+ c_1\sum_{j<i\le j+h} v_i\delta^i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Cancel the fast true factors in \eqref{eq:oldres}. With
+$L_\delta(x)=\prod_l(x-x_l)$, the sum of the remaining residues is
+\begin{equation}\label{eq:oldsum}
+ F_{ij}=\delta^j\sum_{l=1}^m
+       \frac{E(\delta x_l)N_i(x_l)P_{j,\delta}(x_l)}
+            {L_\delta'(x_l)} .
+\end{equation}
+The sum of $A(x_l)/L_\delta'(x_l)$ is zero for a polynomial $A$
+of degree below $m-1$, and is its leading coefficient at degree
+$m-1$, by Lagrange interpolation. Here $\deg N_i=m-1-i$.
+For $j<i$ the first term of $E(\delta x)$ that can contribute
+has degree $i-j$ in $x$. If it is present its coefficient is a
+positive multiple of $\delta^{i-j}$, and the leading coefficient
+of $N_i$ is positive. Higher terms are smaller by at least one
+power of $\delta$. If there is no such term the sum vanishes.
+
+For $i\le j$, the limit of $F_{ij}/\delta^j$ is
+$E(0)(P_j(B)e_0)_i$ by \eqref{eq:oldsum}. The error in the weighted
+sum over $i\le j$ is bounded by $o(1)\delta^j\sum_{i\le j}v_i$.
+The other coordinates are zero in the old degree-$j$ test.
+Thus \eqref{eq:margin} gives the first term of \eqref{eq:oldprotect}.
+The second comes from the positive leading terms just computed.
+\end{proof}
+
+We sometimes add $d$ copies of a node $-A$ at the start of the
+old list, in old units, with $A$ sufficiently large. This gives
+two useful additional conclusions for $i\le j$.
+\begin{equation}\label{eq:padding}
+ F_{ij}\ge c_1\delta^j\quad\text{if}\quad
+ \begin{cases}
+  j-i\le d &\text{on any such list},\\
+  j\le d+1+(m\bmod 2)&\text{on the augmented true list}.
+ \end{cases}
+\end{equation}
+Indeed, if $j\le d$ use $(B+AI)^j e_0$. Otherwise expand
+$(B+AI)^d P_{j-d}(B)e_0$ in powers of $A$, where $P_{j-d}$ is
+from the unaugmented list. For $0\le j-i\le d$ the highest
+nonzero power in row $i$ is $A^{j-i}$ with a positive binomial
+multiple of the shortest-path weight. For the second case start
+with the true prefix of degree $j-d$, using the initial sign
+condition. Each of the $d$ applications of $B+AI$ preserves
+positive entries through its diagonal and reaches the next coordinate
+through its positive subdiagonal. Apply the limit in the proof of
+Lemma~\ref{lem:old}.
+Only finite choices are needed, so fix one $A$ large enough for
+all of them.
+
+\subsection{The three head coordinates}
+
+The head weights enter at the scale
+\[
+ X=\begin{cases}
+  \tau(a u_0+u_1+u_2) & m\text{ even},\\
+  \tau(u_0+u_1+u_2) & m\text{ odd}.
+ \end{cases}
+\]
+The extra factor $a$ for the first coordinate in even size is
+essential. Set $b_j=\delta^{\max(0,j-m+1)}$.
+
+\begin{lemma}[Head estimates]\label{lem:head}
+For each of the choices in \eqref{eq:options},
+\begin{equation}\label{eq:head}
+ |T_j|\le C_2X\quad (j\le m-2),\qquad
+ T_j\ge c_1 X b_j\quad (j\ge m-1).
+\end{equation}
+For $E=E_*$ one has, at every test,
+\begin{equation}\label{eq:allhead}
+             T_j\ge c_1X b_j,\qquad
+             F_{m-1,j}\ge c_1 \delta^{m-1}b_j .
+\end{equation}
+For $E=E_h$ the possible negative part satisfies
+\begin{equation}\label{eq:matched}
+                          T_j\ge-C_2 X\delta^{j+2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $L(z)=\prod_{l=1}^m(z-s_l)$. At a true pole $r$ the formulas
+following \eqref{eq:det} and the relation $Q(r)R(r)=\tau P(r)$
+give the three head numerators. After division by $\tau$, and by
+$a$ as well for the first entry when $m$ is even, they are the
+following polynomials evaluated at $r$ and divided by $Q(r)$.
+\[
+ \begin{array}{c|ccc}
+ &0&1&2\\ \hline
+ m\text{ even}&1&(z+1)(z+c)&z+c\\
+ m\text{ odd}&(z+1)^2&z+1&1 .
+ \end{array}
+\]
+If $X=0$, the head contributes zero. Otherwise some convex
+combination $V$ of the indicated three polynomials gives
+\begin{equation}\label{eq:headsum}
+              T_j=X\sum_{l=1}^m
+              \frac{E(s_l)V(s_l)S_j(s_l)}{Q(s_l)L'(s_l)} .
+\end{equation}
+All $V(0)$ are bounded away from zero.
+
+The sum in \eqref{eq:headsum} is a divided difference of order
+$m-1$ of $EVS_j/Q$ on the slow roots. For fixed $j$, the functions
+and their derivatives through this order converge near zero to
+those of $EVz^j/Q_0$, uniformly over the choices of $V$.
+Indeed $Q_0(0)=c>0$ and all the slow nodes tend to zero.
+By the mean value formula for divided differences, the sum equals
+\[
+                    [z^{m-1}]\frac{E(z)V(z)z^j}{Q_0(z)}+o(1).
+\]
+Here the coefficient is a Taylor coefficient at zero. This proves
+the upper estimate for $j\le m-2$. With $E_*$ the displayed
+coefficient is strictly positive for $0\le j\le m-1$, by
+Lemma~\ref{lem:sharp} and the nonnegative coefficients of $V$.
+
+For $j\ge m-1$ rescale $s_l=\delta x_l$ in \eqref{eq:headsum} and
+divide by $X\delta^{j-m+1}$. The result is
+\[
+       \frac{E(0)V(0)}{c}\,[x^{-1}]\frac{P_j(x)}{R_0(x)}+o(1).
+\]
+The coefficient is positive. On the true list the transfer $1/R_0$
+has just its final coefficient positive, at degree $m-1$.
+Insertion strictly below the final pole keeps it positive from
+that degree to the new last test. This proves \eqref{eq:head}.
+The terminal old coordinate has the same property with numerator
+$\kappa$. For $E_*$, whose degree $t$ is at least $m-1$,
+Lemma~\ref{lem:old} covers its earlier tests as well.
+This gives \eqref{eq:allhead}.
+
+Finally, for the matching choice,
+\[
+           \frac{E_h V}{Q}
+            =(z+\gamma)^{h-3} V(z)\left(1+\frac aQ\right).
+\]
+The polynomial term contributes nonnegatively. Cancel from
+$S_j/L$ the true factors already used. All remaining factors
+of the numerator have nonnegative derivatives of every order,
+including order zero, on the interval of the remaining true
+roots. For the slow extras this follows from sorting. The
+remaining roots lie in $[-1/4,0]$ for small $\delta$. Each
+linear factor in the table and $z+\gamma$ is positive there,
+so $(z+\gamma)^{h-3}V$ has the required signs.
+Thus the divided difference on the remaining roots is
+nonnegative, also when only one remains. For the term with $a/Q$,
+rescale in \eqref{eq:headsum}. The bound is
+$C_2 X a\delta^{j-m+1}\le C_2 X\delta^{j+2}$ since
+$a=\delta^{m+1}/4$ and the $x_l$ stay separated.
+\end{proof}

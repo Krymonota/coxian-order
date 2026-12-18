@@ -1,0 +1,234 @@
+\section{Choosing lists for arbitrary mixtures}\label{sec:mix}
+
+The lower bound used only designated states. To see why mixtures
+cannot be worse, first consider one row. If its head dominates,
+we can spend all $t=t_n$ extras there. If the old coordinates
+dominate, a shorter list for a row supported late in the old
+system leaves room for fast extras. We need the estimates to hold
+even when the row itself varies with $\delta$.
+
+For the one-row argument we keep the terminal old weight
+$v_{m-1}$ separate. In addition
+to $X$ from Lemma~\ref{lem:head}, put
+\[
+  U_0=\max_{i\le m-2}v_i,\qquad
+  W=\max_{i\le m-2}v_i\delta^i,\qquad Z=X+v_{m-1}\delta^{m-1}.
+\]
+Thus $U_0$ measures the largest nonterminal old weight, while $W$
+accounts for the degree at which it first contributes. All estimates
+are homogeneous in the row. To see why the estimates are uniform,
+write $s>0$ for the least coefficient of the three $u_i$ in $X$.
+Then
+\[
+  \sum_{i=0}^2 u_i+\sum_{i=0}^{m-1}v_i
+  \le Z\big(s^{-1}+\delta^{1-m}\big)
+       + W\sum_{i=0}^{m-2}\delta^{-i}.
+\]
+Thus at fixed $\delta>0$, $W+Z$ controls the total mass even if
+some coordinates tend to zero. All constants in the preceding
+estimates can be fixed over the finite possible
+old lists, their mergers and augmentations, and the choices
+\eqref{eq:options}. We then choose auxiliary thresholds and finally
+$\delta$. In particular no threshold depends on an unknown
+positive lower bound for a coordinate weight.
+
+\subsection{One row with a prescribed initial string of zeros}
+
+In Cases 1 and 2 below, unqualified old indices run from $0$ to $m-2$.
+
+We prove \eqref{eq:scalar}. For a row supported on indices at least
+$r\ge3$, use the three true fast poles, no fast extras, and an
+old list for the old row starting at index $r-3$. The length is
+at most $3+U(m,r-3)\le U(n,r)$ by \eqref{eq:cost}.
+Equation~\eqref{eq:oldprotect} gives the required margin for the
+slow tests. This also handles any row with no head mass.
+
+Now $r\le2$ and $X>0$. It suffices to attain $n+t$, since
+$n+t\le2n-1-r$. We can put aside the terminal old weight.
+Its transform has constant positive numerator, so every list
+under consideration is strict for that coordinate from degree
+$n-1$ onwards. We add its margin back at the end. Take a small
+fixed $\epsilon>0$.
+
+\paragraph{Case 1. Substantial old mass.}
+Suppose $U_0\delta^{m-1}>\epsilon X$. Choose $0<\sigma<1$ small
+and let $b$ maximize $v_b\sigma^b$ over the nonterminal old indices.
+Then
+\[
+             v_b\ge\sigma^{m-2}U_0,\qquad
+             v_i\le\sigma^{b-i}v_b\quad(i<b).
+\]
+Choose the smallest integer $d\in[0,b]$ such that
+\begin{equation}\label{eq:splitpoint}
+               \sum_{i<b-d} v_i\delta^{i+d+1}
+                             \le\sigma v_b\delta^b .
+\end{equation}
+This holds at $d=b$. Put $h=b-d$. Take $E=(z+\gamma)^h$.
+In the old system truncate the row by deleting the weights at
+indices below $b$. Choose its list by the old one-row bound and
+prepend $d$ copies of $-A$ in old units. Then transport this list.
+The sum of the numbers of fast and slow nodes is at most
+\[
+                   3+h+d+2m-1-b=2m+2\le n+t .
+\]
+
+We check that the deleted weights cannot spoil any test. The
+index $j$ counts slow factors as in \eqref{eq:split}.
+
+\begin{itemize}
+\item For $j<d$ all old contributions are nonnegative by
+\eqref{eq:padding} and Lemma~\ref{lem:old}. By minimality of $d$,
+the sum in \eqref{eq:splitpoint} at $d-1$ was too large.
+Some $i\le b-d=h$ therefore satisfies
+$v_i\delta^{i+d}\ge\sigma v_b\delta^b/m$.
+Its contribution is at least
+$c_1 v_i\delta^{\max(i,j)}\ge c_1\sigma v_b\delta^{b-1}/m$.
+
+\item For $d\le j<b$, coordinate $b$ contributes at least
+$c_1v_b\delta^b$ because $j+h\ge b$. A negative term is possible
+only for $j-i>d$, by \eqref{eq:padding}. For such an index
+$i<b-d$ and $\delta^j\le\delta^{i+d+1}$. By \eqref{eq:splitpoint}
+the total negative part is at most $C_2\sigma v_b\delta^b$.
+
+\item For $j\ge b$ the truncated row contributes at least
+$c_1 v_b\delta^j$ by \eqref{eq:oldprotect}. The discarded weights
+contribute at most $C_2 m\sigma v_b\delta^j$ in absolute value.
+\end{itemize}
+
+Choose $\sigma$ small enough for both subtractions.
+Through $j=m-2$ the resulting positive bounds dominate $C_2X$
+for small $\delta$, since
+$v_b\ge\sigma^{m-2}U_0$ and $X<U_0\delta^{m-1}/\epsilon$.
+For $j\ge m-1$ the head contribution is itself positive by
+\eqref{eq:head}. All bounds have a positive margin relative
+to the retained mass for fixed sufficiently small $\delta$.
+
+\paragraph{Case 2. Small old mass on the terminal scale.}
+Suppose $U_0\delta^{m-1}\le\epsilon X$. If $W\le\epsilon X$, use
+$E_*$ and the true slow list. At these $m$ tests the head contributes
+at least $c_1X$ by \eqref{eq:allhead}, and the total old error
+is at most $C_2m\epsilon X$ by \eqref{eq:oldabs}. Small $\epsilon$
+suffices.
+
+Otherwise let $i$ attain $W>\epsilon X$. Use $h=\max(3,i)$,
+$E=E_h$ and $d=t-h$ copies of $-A$ before the true slow list.
+Both choices in this case have size $n+t$. For $j\le m-2$ all
+old indices $k\ge i$ contribute nonnegatively. For $k>j$ this
+is Lemma~\ref{lem:old}. For $k\le j$ and $i\ge3$, we have
+$j-k\le m-2-i\le d$. For $i<3$ use
+$j\le d+1+(m\bmod 2)$. These are the two parts of \eqref{eq:padding}.
+
+The chosen index $i$ itself contributes at least
+$c_1W\delta^{\max(0,j-i)}$. A term from $k<i$ can hurt only at
+$k<j$, and then
+\[
+ v_k |F_{kj}|\le C_2 W\delta^{j-k}
+                     \le C_2 W\delta^{1+\max(0,j-i)}.
+\]
+By \eqref{eq:matched} the head can cost at most
+$C_2 W\delta^{j+2}/\epsilon$. Both errors are smaller than the
+positive contribution for small $\delta$. For $j\ge m-1$, the old
+sum in absolute value is at most $C_2mU_0\delta^j\le C_2m\epsilon X b_j$.
+Use \eqref{eq:head} with $\epsilon$ sufficiently small. This proves
+\eqref{eq:margin} in the second case as well. Restoring the terminal
+weight proves the one-row assertion.
+
+\subsection{When different rows allow different groups}
+
+The matching in Theorem~\ref{th:groups} tells us how many extra
+nodes we can afford. We show that this allowance works for
+\emph{every} choice of the weights within each allowed set.
+Let $I$ be the set of row indices for which the new head is
+allowed. A row may belong to $I$ even if its actual head weight
+is zero. We omit zero rows throughout, as this can only reduce
+the matching weight required for the remaining rows.
+
+Delete the head from the graph of allowed choices. Denote the
+maximum matching weight in this old graph by $M_0$, and the
+weight after also deleting row $r$ by $M_{-r}$. An empty graph
+has weight zero. For any $r\in I$ we can add the edge from $r$
+to the head to a matching of the remaining rows. Thus
+\begin{equation}\label{eq:allowance}
+                         M\ge t+M_{-r}\qquad(r\in I).
+\end{equation}
+By induction we can handle the old parts of all rows with $M_0$
+extras, or of all but row $r$ with $M_{-r}$ extras. With no old
+rows to handle, use the true old poles alone.
+
+Rows outside $I$ need no special treatment. For any chosen number
+$h$ of fast extras, the right side of \eqref{eq:oldprotect} is at
+least
+\[
+  c_1\delta^{j+h}\sum_{i=0}^{\min(j+h,m-1)}v_i .
+\]
+This sum includes every old coordinate reachable at degree
+$3+h+j$, including the terminal one when $j+h\ge m-1$. The earlier fast
+tests were checked in Section~\ref{sec:transfer}.
+
+If $I$ is empty, transport the old list with no fast extras.
+If $I=\{r\}$, transport the list for all other rows in this way
+and merge it with the one-row list just proved for $r$. Both
+lists contain the full new spectrum, so only the extras add.
+They cost at most $M_{-r}+t$, as required by \eqref{eq:allowance}.
+We may now assume $|I|\ge2$.
+
+\paragraph{Some row $r\in I$ has $W\le\epsilon Z$.}
+Choose $E_*$ and use the old list for all rows except $r$.
+On row $r$ the head and terminal coordinate together contribute
+at least $c_1 Z b_j$ by \eqref{eq:allhead}. Every other old term
+has magnitude at most $C_2 W b_j$ by \eqref{eq:oldabs}, so their
+sum cannot destroy the bound for small $\epsilon$. For all retained
+rows \eqref{eq:oldprotect} and \eqref{eq:allhead} apply together.
+Here $h=t\ge m-1$ ensures that every old index is covered even at
+$j=0$. The cost is at most $t+M_{-r}$.
+
+\paragraph{Every row in $I$ has $W>\epsilon Z$.}
+In each such row choose an index $i\le m-2$ attaining $W=v_i\delta^i$.
+Let $k$ be the largest chosen index and take $h=\max(3,k)$ and
+$E=E_h$. Whenever the old list is strict for the old part of
+such a row, \eqref{eq:oldprotect} gives at least $c_1W\delta^j$
+because $i\le h$. The head can lose at most
+$C_2 W\delta^{j+2}/\epsilon$. It remains to choose the old list.
+
+If $k\le2$, take the old list for all rows. We claim that
+$3+M_0\le M$. In a matching of weight $M_0$ at most one row in
+$I$ can take the most expensive old group. Choose another row
+$r\in I$. Deleting it loses at most the second largest old cost.
+This cost is zero by convention for $m\le6$. It is $2,3,4$ for
+$m=7,8,9$ respectively and $t-6$ for $m\ge10$. In each case it
+is at most $t-3$, so \eqref{eq:allowance} gives the claim.
+
+If $k\ge3$, reserve a row $r\in I$ attaining $k$. Take the old
+list for all the others. In row $r$ omit old weights at indices
+below $k$ and use the one-row bound \eqref{eq:scalar} for the
+truncated old part. Merge these two lists, sharing the true poles.
+The second list needs at most $m-1-k$ extras. Including the $k$
+fast extras, the total cost is at most
+\[
+           k+M_{-r}+(m-1-k)\le t+M_{-r}\le M.
+\]
+The margins survive the merger. In row $r$, \eqref{eq:oldprotect}
+gives at least $c_1W\delta^{\max(0,j-k)}$ on the truncated part.
+As in Case~2, an omitted weight can hurt only at an index $i<j$,
+at cost at most $C_2 W\delta^{1+\max(0,j-k)}$. The head error
+remains smaller as well. This proves the required margin for
+every row.
+
+\begin{proof}[Conclusion of Theorems~\ref{th:groups} and \ref{th:profile}]
+At each step we transport one list from the old finite collection.
+We may also merge it with a single one-row list. There are finitely
+many choices for that list and for the fast extras, irrespective
+of the number of rows. All margin estimates apply separately to
+each row with the same constants. We can therefore choose a single
+sufficiently small rational $\delta>0$ for the upper estimates and
+all the lower bounds. This completes the induction.
+
+Positive diagonal
+normalization gives the stated subgenerators. The value for all
+starts follows by summing the costs. Explicitly, $A_n=n+B_n(g_n)$
+starts at $6,8,10$ and satisfies $A_{m+3}-A_m=3+2\floor{m/2}$.
+The expression in Theorem~\ref{th:profile} has these same initial
+values and differences, as one checks separately for the two
+parities of $m$. Every cost is positive, so fewer than $g_n$
+starts cannot attain the full value.
+\end{proof}

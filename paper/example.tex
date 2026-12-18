@@ -1,0 +1,81 @@
+\section{A five-state obstruction to CA-I}\label{sec:example}
+
+He, Zhang and Xue~\cite[Sections~4 and 5]{HZX} describe the following
+step in their algorithm CA-I. Test the list of all eigenvalues,
+with multiplicity. We use ascending eigenvalues, equivalently
+descending positive rates $x_i$, as in their Theorem~5. Their
+column $p_{j+1}$ equals $q_j/(x_1\cdots x_{j+1})$, so their
+equation (2) selects precisely the rows with a negative coefficient.
+If there are such rows, take
+the principal block on those rows. If that block has a nonreal
+eigenvalue, CA-I stops unsuccessfully. The authors report successful
+experiments and ask about the validity of the algorithm.
+Here is a case that reaches the failure step immediately.
+
+\begin{proposition}\label{prop:five}
+The irreducible subgenerator
+\[
+ T=\begin{pmatrix}
+ -8&1&0&7&0\\
+ 0&-6&1&0&0\\
+ 9&0&-11&2&0\\
+ 0&0&0&-1&1\\
+ 2&0&0&0&-2
+ \end{pmatrix}
+\]
+has simple real spectrum and $C(T)=C_1(T)=7$, but CA-I fails.
+\end{proposition}
+
+\begin{proof}
+Only state two has a direct exit, at rate five. The determinant
+of $zI-T$ is
+\[
+              z^5+28z^4+279z^3+1161z^2+1723z+110 .
+\]
+Write $x_1>\cdots>x_5$ for the negatives of its roots. The polynomial
+changes sign at the negatives of the endpoints of each interval
+\[
+ (9.86,9.87),\ (9.52,9.53),\ (5.11,5.12),\ (3.42,3.43),\
+ (0.06,0.07).
+\]
+The following table gives the signs from \eqref{eq:test}, in order
+starting at degree zero. Each extra rate of six goes between $x_2$
+and $x_3$.
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+State & Original list & One extra six & Two extra sixes\\
+\midrule
+1 & \(0{+}{+}{-}{+}\) & \(0{+}{+}{+}{+}{+}\) & \(0{+}{+}{+}{+}{+}{+}\)\\
+2 & \({+}{+}{+}{-}{+}\) & \({+}{+}{+}{+}{-}{+}\) & \({+}{+}{+}{+}{+}{+}{+}\)\\
+3 & \(00{+}{-}{+}\) & \(00{+}{+}{+}{+}\) & \(00{+}{+}{+}{+}{+}\)\\
+4 & \(000{+}{+}\) & \(000{+}{+}{+}\) & \(000{+}{+}{+}{+}\)\\
+5 & \(00{+}{+}{+}\) & \(00{+}{+}{+}{+}\) & \(00{+}{+}{+}{+}{+}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus the principal block for CA-I consists of the first three states.
+Its characteristic polynomial $z^3+25z^2+202z+519$ has discriminant
+$-279$. The final column of the table gives a common list of length
+seven.
+
+To see why six states cannot suffice, use just the second start. Its
+transform has numerator $5(z+11)(z^3+11z^2+26z+2)$, which does not
+vanish at any of the five roots. Write $a_j=(q_j)_2/5$ for the original
+list. Then
+\[
+        -3.04<a_3<-3.03,\qquad 3.41<a_4<3.42.
+\]
+To alter $a_3$ a single extra rate $u$ must exceed $x_3>5$.
+The new degree-four coefficient divided by five would be
+\[
+                  a_4+(u-x_4)a_3<3.42-(5-3.43)3.03<0.
+\]
+This excludes every such list. For reproducibility, all signs and
+intervals here follow by bisecting the five starting intervals
+32 times and applying the recurrence $q\mapsto(T+xI)q$ with
+rational interval endpoints. The calculation is in
+\texttt{checks/five.py}.
+\end{proof}

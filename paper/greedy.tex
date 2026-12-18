@@ -1,0 +1,148 @@
+\section{How many extra rates suffice?}\label{sec:upper}
+
+We first prove a bound that can be read from the signs on the
+required list. Write the roots of $D$ as
+$\lambda_1\le\cdots\le\lambda_d<0$. These are nodes, so their
+negatives are the rates. For each state $i$, form the row
+\begin{equation}\label{eq:native}
+ b_i,\quad [(T-\lambda_1 I)b]_i,\quad\ldots,\quad
+ \left[\prod_{j=1}^{d-1}(T-\lambda_j I)b\right]_i .
+\end{equation}
+Delete zero entries and let $h_i$ count the runs of negative signs.
+Let $r_i$ be the fewest holding times on a path from $i$ to
+absorption, including the hold at the state where absorption occurs.
+For example $r_i=1$ when $b_i>0$.
+
+\begin{theorem}[A bound from the coefficient rows]\label{th:greedy}
+There is a common acyclic list of length at most
+\begin{equation}\label{eq:greedy}
+ d+\sum_{i=1}^n\min\left\{h_i,\floor{\frac{d-r_i}{2}}\right\}.
+\end{equation}
+The construction uses one update of a nonnegative column per node.
+\end{theorem}
+
+\begin{proof}
+Start with $q=b$. At each step let $\lambda$ be the first remaining
+required node. Append the node
+\begin{equation}\label{eq:contact}
+          y=\min\left(\{\lambda\}\cup
+                  \left\{\frac{(Tq)_i}{q_i}:q_i>0\right\}\right),
+          \qquad q\longleftarrow (T-yI)q.
+\end{equation}
+The new column is nonnegative. At any old zero this follows from
+the nonnegative off-diagonal entries. If $y=\lambda$, erase that
+occurrence of $\lambda$ from the required list. Otherwise we have
+added an extra node. Charge it to one index attaining the minimum.
+At that index the entry of $q$ goes from strictly positive to zero.
+We call this a \emph{contact}. The nodes need not be sorted during
+the construction.
+
+\paragraph{The remaining tests at a contact.}
+Suppose the remaining required nodes are $u_1,\ldots,u_s$. Before
+the next update, form for each state $i$ the row
+\[
+ v_j=\left[\prod_{l=1}^j(T-u_l I)q\right]_i
+                \quad (0\le j\le s).
+\]
+Here $v_0=q_i$ and $v_s=0$ because the factors commute and all
+required nodes occur in the product including the steps already
+taken. Regard the row as $v_0,\ldots,v_{s-1}$, with $v_s$ a
+terminal zero. A required step deletes $v_0$.
+An extra step with $y<u_1$ replaces this row by
+\begin{equation}\label{eq:suffix}
+             w_j=v_{j+1}+(u_{j+1}-y)v_j,\qquad 0\le j<s .
+\end{equation}
+For a charged index $v_0>0$ and $w_0=0$, so $v_1<0$.
+In particular $s\ge2$. The new column is nonnegative and vanishes
+at $i$, so $w_1\ge0$ by the same off-diagonal sign argument.
+Consequently $v_2>0$. This also rules out $s=2$.
+
+\paragraph{Counting contacts backwards.}
+An alternating sequence of nonzero signs in the new row can be
+traced to an equally long alternating subsequence in the old row.
+In \eqref{eq:suffix} each nonzero output sign occurs at input $j$
+or $j+1$. The chosen input indices are nondecreasing, and consecutive
+opposite signs cannot use the same index. For a required step the
+claim just shifts indices by one.
+
+Fix any finite run of the algorithm. If row $i$ was charged $k>0$
+times, its row before the last charge starts with $+,-,+$.
+Trace this subsequence backwards. At every earlier charge to $i$
+the subsequence in $w$ begins with a positive sign. It cannot
+start at $w_0=0$, and its first preimage cannot be $v_1<0$.
+We may therefore prepend $v_0,v_1$, preserving alternation.
+It follows that \eqref{eq:native} contains a subsequence
+\[
+                        +,-,+,\ldots,-,+
+\]
+of length $2k+1$. In particular $k\le h_i$.
+
+The first $r_i-1$ entries of \eqref{eq:native} vanish, since a
+product of fewer than $r_i-1$ copies of $T$ cannot reach an exit
+from $i$. At degree $r_i-1$ the shortest paths give a positive
+entry. This applies to every monic prefix polynomial of that degree.
+In particular $r_i\le d$ by the resolvent expansion. Thus
+$2k+1\le d-r_i+1$ whenever $k>0$.
+
+The bound holds for every finite run, so the algorithm must finish.
+All tested columns are nonnegative and the terminal column vanishes.
+Sorting preserves the signs, and Lemma~\ref{lem:lists} gives the
+claimed chain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Since $d\le n$ and $r_i\ge1$, the length in \eqref{eq:greedy} is
+at most $n+n\floor{(n-1)/2}=n\ceil{n/2}$. If one $r_i$ equals $n$,
+a shortest path visits every state. The remaining lengths along
+it are $n,n-1,\ldots,1$, since a shortcut from any state would
+shorten the original path. In this case $d=n$ and the bound is
+\[
+ n+\sum_{j=0}^{n-1}\floor{j/2}
+      =n+\floor{(n-1)^2/4}=\floor{(n+1)^2/4}.
+\]
+\end{proof}
+
+The count concerns the simultaneous algorithm. To protect a single
+row, one cannot simply drop the other rows in \eqref{eq:contact}.
+At its next zero the sign argument would then have no reason to hold.
+The update count assumes the required roots and exact comparisons.
+It gives no estimate for the precision needed to compute them.
+
+\subsection{Real poles with unobserved complex eigenvalues}
+
+The same proof gives a finite bound when $T$ has complex eigenvalues
+which cancel from a prescribed family of laws. We include the argument
+to distinguish a condition on the laws from a condition on the matrix.
+
+\begin{corollary}\label{cor:hidden}
+Let $\mathcal A$ be a nonempty family of starts, possibly infinite,
+whose transforms have only real poles. Let $d$ be the degree of their
+least common denominator and let $U$ be the span of $\alpha T^j$
+for $\alpha\in\mathcal A$, $j\ge0$. If $u=\dim U$, a common
+acyclic chain of length at most
+\[
+                       d+\binom{n}{u-1}\floor{(d-1)/2}
+\]
+suffices for these starts.
+\end{corollary}
+
+\begin{proof}
+The cone $K$ of nonnegative rows in $U$ spans $U$. Indeed it contains
+$\alpha\exp(tT)$ for $t\ge0$, whose derivatives at zero span $U$.
+Its section by the equation that the coordinates sum to one is a
+compact polytope. Each vertex is specified by $u-1$ independent
+active coordinate constraints in that section. Hence there are at
+most $\binom{n}{u-1}$ vertices.
+
+For the common denominator $D$, the expansion at infinity gives
+$\alpha T^jD(T)b=0$ for every $\alpha\in\mathcal A$ and $j\ge0$.
+Thus $D(T)b$ vanishes as a functional on $U$. In the algorithm
+replace the coordinate tests by evaluations on the vertices.
+If $q$ is nonnegative on $K$ and $wq=0$ at one vertex, then
+$wTq\ge0$ by differentiating $w\exp(tT)q\ge0$ at zero from the
+right. This supplies both zero-entry arguments in the proof of
+Theorem~\ref{th:greedy}. Every remaining row ends in a zero as
+before, so at most $\floor{(d-1)/2}$ contacts occur per vertex.
+The resulting list works on $K$ by linearity and hence on all
+the prescribed starts.
+\end{proof}

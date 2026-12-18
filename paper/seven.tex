@@ -1,0 +1,129 @@
+\section{Seven states with all rates specified}\label{app:seven}
+
+Here is a case small enough to reproduce without choosing any
+unspecified scale. Use the four-state matrix in Appendix~\ref{app:seeds}
+with $d=10$ and $h=d^{-2}$ in place of the earlier values. Subtract
+$3I$ as before and apply \eqref{eq:attachment} with $\delta=1/200$.
+We check the required signs directly for this choice. No assertion
+about how small $\delta$ must be in the general induction is needed.
+
+\begin{proposition}\label{prop:seven}
+The normalized chain has $C_1=11$ and $C_p=13$ for $p\ge2$.
+More precisely, restrict all starts to any one nonempty subset of
+the seven states. Let $g$ and $k$ be the maxima of the two cost
+rows over the allowed columns in the following table.
+\[
+ \begin{array}{c|rrrrrrr}
+     \text{State }i&0&1&2&3&4&5&6\\ \hline
+     g_i&4&3&3&0&0&0&0\\
+     k_i&0&0&0&2&1&0&0
+ \end{array}
+\]
+The largest minimum size is $7+\max(g,k)$ for one start and
+$7+g+k$ for two or more starts.
+\end{proposition}
+
+For example, the seven individual orders are $11,10,10,9,8,7,7$.
+No mixture is harder than state zero. A chain for both states
+zero and three needs two more stages than a chain for state zero
+alone.
+
+\begin{proof}
+We give the finite inequalities used in the proof and describe how
+to reproduce them below. All seven poles are simple, negative and
+visible from each coordinate. With $b=49/100$ we have two poles
+below $\rho$ and three below $-b$, with $\rho<-b$.
+
+\paragraph{Lists that suffice.}
+Every list starts with the seven true nodes as a multiset. Add the
+specified extras, then sort. Write $A_0=O_0=\varnothing$, take
+$\theta=1/100$ and let $A_4$ consist of the roots of $E_*$ from
+\eqref{eq:sharp} with $t=4$. Set
+\[
+  \begin{split}
+   A_3&=\{-1+\theta,-1-2\theta,-1-2\theta-14\theta^2\},\\
+   O_1&=\{-12.1\delta\},\qquad O_2=\{-14\delta,-12.1\delta\}.
+  \end{split}
+\]
+For each of the nine pairs $(g,k)$, the list with extras $A_g$
+and $O_k$ passes every coordinate test for $g_i\le g$ and $k_i\le k$.
+This proves the simultaneous upper bound. It also suffices for
+one row if $g=0$ or $k=0$.
+
+For a single mixture with both costs positive we can use fewer
+extras. Compare two lists, one with extras $A_g$, the other with
+$O_2$ and $g-2$ copies of $-1$. Write $A[j]$ and $B[j]$ for the
+two columns $P_j(H)e_0$. The table lists exactly the degrees
+with a negative entry on the indicated coordinates.
+\[
+ \begin{array}{c|c|c|c}
+ g&\text{Coordinates tested}& A & B\\ \hline
+ 4&0,\ldots,6&9&5,7\\
+ 3&1,\ldots,6&8&4,6
+ \end{array}
+\]
+For every listed pair $j,r$ of bad degrees in the same row of
+the table, $A[j]+B[r]/50$ is strictly positive on those coordinates.
+A nonnegative row failing the first list must therefore pass the
+second. Both have length $7+g$.
+
+\paragraph{What the first three states force.}
+Each head state $i$ needs at least $g_i$ extras at or below $-b$.
+For state zero we apply Lemma~\ref{lem:cut}. Its proof uses
+only the root counts and visibility verified here to locate the
+cut. For state two the
+same proof at $\rho$ uses $E(z)(z+c)$ in place of $E(z)$ in
+\eqref{eq:cut}, by \eqref{eq:det}. This product has only real
+roots, so it must have degree at least four. Thus $\deg E\ge3$.
+
+For state one, cut at $-b$. Write $P$ for the product of the
+three true factors already used. The following three signs give
+the additional test needed for this state.
+\[
+       \coef P(z)(z+b)^j(z+1+6a)(G_H(z))_1<0,\qquad j=0,1,2 .
+\]
+If at most two extras had been used, their product $E$ would
+be a nonnegative combination of these powers of $z+b$. Replacing
+$(z+b)^j$ by $E$ would still give a negative value. Yet for the
+next node $y>-b$ we have
+$z+1+6a=(z-y)+(1+6a+y)$. The value is a positive combination
+of the next test and the test at the cut, a contradiction.
+
+\paragraph{Why the old costs add.}
+If $k>0$, take an old state $i$ with $k_i=k$. When $g>0$ include
+also a head state forcing $g$ extras. Suppose there are at most
+$g+k-1$ extras in total. Stop after the fifth true pole and its
+ties. Write $u<v$ for the two remaining poles and $N_i$ for the
+numerator of $(G_H)_i$. The point $L=-10\delta$ lies between the
+fifth pole and $u$. Both $N_i(u)$ and $N_i(v)$ are positive and
+\[
+ \frac{N_i(u)}{N_i(v)}
+ \left(\frac{u+b}{v+b}\right)^4
+ \left(\frac{u-L}{v-L}\right)^{k-1}>\frac{51}{50}.
+\]
+Among the extras already used, mark $g$ at or below $-b$.
+There are at most $k-1$ others, all below $L$. Since
+$(u-y)/(v-y)$ decreases with $y$ and $g\le4$, the product $E$
+of all these extra factors satisfies $E(u)N_i(u)>E(v)N_i(v)$.
+The two-pole test in Appendix~\ref{app:seeds} is negative.
+This proves the lower bound for two starts. Taking each state
+alone gives the separate lower bounds for one start.
+\end{proof}
+
+\paragraph{Reproducing the signs.}
+In \texttt{checks/seven.py} all interval endpoints are rational.
+There is one sign change of $D$ across each of
+\[
+ (-9/8,-1),\quad(-1,-7/8),\quad(-5/8,-3/8),\qquad
+       \delta(j,j+1)\quad(j=-14,-12,-4,-1).
+\]
+These seven brackets exhaust the degree. Bisect each 160 times.
+Evaluate $Q$ and the numerators in \eqref{eq:det} and
+\eqref{eq:oldres} on the resulting intervals to check the cuts
+and pole visibility. For the column tests start with $e_0$ and
+multiply by $H-yI$ for each successive node $y$. This also checks
+the three signs for state one by using the indicated factors in
+place of a sorted prefix. The script checks the numerator and
+determinant identities independently by evaluating the cofactors
+at eight integers, enough by degree. All sign decisions use
+strict interval bounds or exact zeros.

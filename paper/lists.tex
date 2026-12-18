@@ -1,0 +1,140 @@
+\section{Lists of rates and their coefficients}\label{sec:lists}
+
+We use the ordered series representation of Cumani
+\cite[Theorem~2 and Corollary~2.1]{Cumani} and the spectral
+polynomial test of He and Zhang \cite[Sections~3--5]{HZ06}.
+We record the details because we will need to keep track of strict
+inequalities when the list changes.
+
+\subsection{The list test}
+
+We use \emph{nodes} $y_j<0$ so that a pole is itself a node.
+The holding rate at stage $j$ is $-y_j$. Order the nodes as
+$y_1\le\cdots\le y_N$, including repetitions, and put
+\[
+ P_0(z)=1,\qquad P_j(z)=\prod_{h=1}^j(z-y_h),\qquad q_j=P_j(T)b .
+\]
+For a rational function $R$, let $\coef R$ denote the coefficient
+of $z^{-1}$ in its expansion at infinity. The resolvent expansion gives
+\begin{equation}\label{eq:test}
+               \coef P_j(z)G_\alpha(z)=\alpha q_j.
+\end{equation}
+
+\begin{lemma}[One list for several laws]\label{lem:lists}
+The given starts admit a common acyclic representation of order at
+most $N$ if and only if there is a sorted list of length at most $N$
+with the following properties. Its full polynomial clears all their
+denominators and, for each start $\alpha$,
+$\alpha q_j\ge0$ at every prefix of degree $j$ strictly below the
+length of the list.
+\end{lemma}
+
+\begin{proof}
+Use $N$ for the actual length. If the denominator divides $P_N$, then
+\begin{equation}\label{eq:series}
+ G_\alpha(z)=\sum_{j=0}^{N-1}\frac{\alpha q_j}{P_{j+1}(z)}.
+\end{equation}
+Indeed, after multiplication by $P_N$ the basis polynomials have
+distinct degrees from $N-1$ down to zero. Multiplying the expansion
+by $P_j$ and extracting $\coef$ gives the stated coefficients.
+With the required signs,
+\[
+                 \frac{\alpha q_j}{\prod_{h=1}^{j+1}(-y_h)}
+\]
+are probabilities, since evaluating \eqref{eq:series} at zero gives
+sum one. Start in state $j+1$ with this probability and visit
+$j,j-1,\ldots,1$ in turn before absorption. A start in state one
+makes a single hold. The chain is the same for every row of weights.
+\input{chain}
+
+Conversely, condition an acyclic chain on its path to absorption.
+The holding times are independent exponentials with rates from
+a sublist of the full sorted list of state rates. Products of their
+transforms commute. If a rate $u$ is missing immediately after a
+complete prefix and $v\le u$ is the next retained rate, use
+\[
+              \frac1{z+v}=\frac1{z+u}
+                         +\frac{u-v}{(z+u)(z+v)} .
+\]
+This fills the next position in both terms and keeps the coefficients
+nonnegative. Iteration puts every path into the form \eqref{eq:series}
+on the same list. This includes repeated rates and early exits.
+\end{proof}
+
+\subsection{Inserting a node}
+
+A list passing these tests will be called feasible for the indicated
+rows. We also use unsorted lists as an intermediate step. Swapping
+adjacent nodes $u>v$ changes only the coefficient column after the
+first of them. If the preceding column is $q$, the change is
+$(u-v)q$. Hence sorting preserves feasibility.
+
+Insert $y$ in a sorted list just before $y_h$, with $y\le y_h$.
+For any scalar row let $a_j$ be its old coefficients, with $a_N=0$
+by denominator clearing. Then the new coefficients are
+\begin{equation}\label{eq:insert}
+ a'_j=\begin{cases}
+       a_j & j<h,\\
+       a_j+(y_j-y)a_{j-1} & h\le j\le N .
+      \end{cases}
+\end{equation}
+The formula follows by writing $z-y=(z-y_j)+(y_j-y)$.
+Inserting at the end just appends a zero. This proves positive
+insertion \cite[Proposition~5.1]{HZ06}. An insertion strictly below
+the final node preserves strict positivity from the first nonzero
+coefficient to the last test. If a sorted list contains all required
+poles and has extra nodes above the largest pole, we can delete those
+trailing nodes. All retained tests stay unchanged.
+
+\subsection{The number of mandatory nodes}
+
+Let $D$ be the monic least common denominator of the entries of $G$
+and let $d=\deg D$. A polynomial $P$ clears this vector if and only
+if $P(T)b=0$. Indeed the strictly proper part of $P(z)G(z)$ is
+$(zI-T)^{-1}P(T)b$. Thus $d$ is the dimension of the span of
+$b,Tb,T^2b,\ldots$. Since $b=-T\one$ and $T$ is invertible, this is
+also the dimension $\chi(T)$ used by Fackrell et al.%
+~\cite[Section~3 and Theorem~4.1]{FHTZ}. The roots of $D$, with
+multiplicity, are \emph{required nodes} for all starts together.
+Other nodes are called \emph{extras}.
+
+\begin{proposition}[Sharing the required nodes]\label{prop:union}
+For $p,q\ge1$ put $E_p=C_p(T)-d$. Then
+\[
+ 0\le E_{p+q}\le E_p+E_q,\qquad C_p(T)\le d+p(C_1(T)-d).
+\]
+Each $C_p(T)$ is attained by strictly positive starts, each having
+denominator $D$.
+\end{proposition}
+
+\begin{proof}
+The starts that lose any pole multiplicity lie in finitely many
+proper affine sections of the simplex. Indeed, at each pole the
+highest principal part has a nonzero vector coefficient. The start
+must annihilate that vector to lower the multiplicity. Therefore
+positive starts with denominator $D$ are dense and $C_1(T)\ge d$.
+
+For a fixed length bound, simultaneous feasibility is closed under
+limits of tuples of starts. Take a subsequence of constant list
+length along which all mixture weights converge and all rates have
+limits in $[0,\infty]$. At $z>0$ the factor $u/(z+u)$ tends to one
+for an infinite rate and to zero for a zero rate. In the limiting
+transform let $z\downarrow0$. Total mass one forces every prefix
+containing a zero rate to have weight zero. Letting $z\to\infty$
+also rules out positive weight on a prefix made entirely of infinite
+rates, since there is no atom at zero. Erase the two extreme groups.
+The remaining finite positive rates represent the limiting tuple.
+
+In particular, near a maximizing tuple the minimum cannot drop.
+We can choose a maximizing $(p+q)$-tuple of strictly positive starts
+all having denominator $D$. Take optimal lists for the two groups.
+Each contains all $d$ required nodes. Merge the lists by using the
+larger multiplicity of each node as in \cite[Theorem~6]{HZX}.
+By \eqref{eq:insert} the result works for both groups and has length
+at most $C_p(T)+C_q(T)-d$. Iteration proves the second bound.
+\end{proof}
+
+For the family in Theorem~\ref{th:profile}, $d=n$ and for each fixed
+$p$ the first $p$ counts of extra nodes in \eqref{eq:cost} are $n+O_p(1)$.
+Thus $E_p/E_1\to p$ as $n\to\infty$. The factor $p$ in this general
+comparison cannot be decreased uniformly.

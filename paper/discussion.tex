@@ -1,0 +1,184 @@
+\section{What a single waiting time can tell us}\label{sec:discussion}
+
+For a single waiting time $Y$, moment inequalities can rule out small
+representations. For example, with $m_j=\mathbb E[Y^j]$ and $k\ge1$,
+consider
+\[
+              \left(\frac{m_{k-1}m_{k+1}}{m_k^2}-1\right)^{-1}
+                  -(k-1).
+\]
+For $1\le k\le5$ this is a lower bound on the number of transient
+states even when returns are allowed~\cite[Theorem~1.1]{Moments}.
+It therefore cannot exceed 30 on any start in Table~\ref{tab:orders}.
+Even access to the full distribution of each waiting time would not
+close the gap if we merely took the largest of the separate acyclic
+orders. That maximum is 56. The requirement of using the same rates
+for all starts accounts for the increase to 162.
+
+\subsection{Stability and limits}
+
+The compactness argument in Proposition~\ref{prop:union} used only
+convergence of Laplace transforms to proper laws with no mass at zero.
+It thus proves a useful stability statement. For fixed $p$ and a
+fixed size bound, tuples admitting a common acyclic chain within
+that bound are closed under weak convergence to such laws.
+For the tuples attaining Theorem~\ref{th:groups}, all sufficiently
+nearby tuples of starts on the same allowed states therefore have
+the same minimum. This includes a relatively open set of tuples
+positive on every allowed state. The proof gives no quantitative
+radius for those neighborhoods.
+
+Do the exact costs survive changes to the generator as well?
+For the examples as constructed, the lists can have many zero
+coefficients. The following perturbation removes those zeros
+without losing any of the lower bounds.
+
+\begin{corollary}[Positive rates throughout]\label{cor:open}
+For every $n\ge4$ there is a nonempty open set in the space of
+real $n$ by $n$ matrices consisting of transient subgenerators
+with simple real spectrum, strictly positive off-diagonal entries
+and strictly positive exit rates, on which the full formula of
+Theorem~\ref{th:groups} holds with the same groups and designated
+states.
+\end{corollary}
+
+\begin{proof}
+Use the fixed unnormalized $H$ of Section~\ref{sec:construction}
+and replace $e_0$ by $b_\epsilon=(I-\epsilon H)^{-1}e_0$.
+This column is strictly positive by irreducibility, and tends to
+$e_0$ as $\epsilon\downarrow0$. Fix all the finite collections of
+lists in the upper bound. If a list was chosen for row $w$, then
+for $i\le j$ the change in $(P_j(H)e_0)_i$ is $O(\epsilon)$
+uniformly over those lists and degrees. Hence the terms with
+$i\le j$ retain at least half the lower bound in \eqref{eq:margin}
+for small $\epsilon$.
+
+For $i>j$, divide $P_j(z)-P_j(1/\epsilon)$ by $z-1/\epsilon$.
+The quotient $R$ has degree at most $j-1$ and
+\[
+ P_j(H)b_\epsilon=P_j(1/\epsilon)b_\epsilon
+                                  -\epsilon^{-1}R(H)e_0 .
+\]
+The second term vanishes at $i>j$ by the subdiagonal structure,
+and the first is strictly positive since all nodes are negative.
+For fixed small $\epsilon$, finiteness now gives a lower bound
+$c_\epsilon\sum_i w_i$ at every test on each row assigned to its
+list, with $c_\epsilon>0$.
+
+Normalize by $S_\epsilon=\diag((-H)^{-1}b_\epsilon)$ and
+$T_\epsilon=S_\epsilon^{-1}HS_\epsilon$. For a probability start
+$\alpha$ use the list chosen for $w=\alpha S_\epsilon^{-1}$.
+The test bound is uniform over all such starts, since
+$\sum_i w_i\ge1/\max_i(S_\epsilon)_{ii}$. In a neighborhood of
+$T_\epsilon$, move the marked true nodes continuously with the
+simple real eigenvalues, keep all extras fixed and sort. The
+coefficient columns vary continuously. The finitely many uniform
+margins thus preserve every upper bound, even though the choice
+of list depends on the starts.
+
+The lower bounds for the finitely many designated tuples hold in
+a neighborhood of the original normalized matrix, by the closedness
+argument above. As $T_\epsilon$ tends to that matrix, take $\epsilon$
+small enough for both arguments. All exits are already positive.
+Increase the zero off-diagonal entries slightly and take a small
+open ball about the resulting matrix. This preserves the strict
+exit signs, the simple negative spectrum and all the bounds.
+\end{proof}
+
+\subsection{A finite way to witness the gap}
+
+The separation can be seen using finitely many exact transform
+values. The following elementary observation also specifies what
+kind of robustness the argument gives.
+
+\begin{proposition}\label{prop:finite}
+Consider a tuple of proper absorption laws with no mass at zero.
+Suppose they have a common denominator of degree $d$ and
+no common acyclic representation with at most $L$
+states, where $L\ge1$. At any $d+L-1$ distinct positive arguments
+the vector of their Laplace transform values has strictly positive
+distance from the vectors obtained using at most $L$ common
+acyclic states.
+\end{proposition}
+
+\begin{proof}
+Pad shorter lists to length $L$ by unused stages. If the distance
+were zero, compactify the ordered rates and pass to limiting
+weights as in Proposition~\ref{prop:union}. Each resulting rational
+function agrees with its target at the chosen arguments.
+Let $k$ count the finite positive limiting rates. The denominator
+has degree at most $k$ and the numerator at most $k$. With no
+infinite rate the numerator has degree at most $k-1$, with the
+zero polynomial allowed.
+
+If there is no zero rate, each limit also agrees at zero, by
+normalization. After clearing denominators the difference has
+degree at most $d+L-1$, since either $k<L$ or the limiting transform
+is strictly proper. It has $d+L$ distinct zeros. If a zero rate
+occurs, then either $k\le L-2$ or there is no infinite rate.
+In either case the cleared difference has degree at most $d+L-2$
+and the positive arguments alone suffice. Thus the rational
+functions agree identically. Removing the extreme rates as in
+Proposition~\ref{prop:union} gives the excluded representation.
+\end{proof}
+
+For the nine designated starts of Table~\ref{tab:orders}, this
+gives 190 common arguments per transform to rule out 161 states.
+The distance is a property of the particular laws and the chosen
+arguments. We have no useful uniform lower bound on it and hence
+no estimate here of how many observed jobs would be needed.
+
+\subsection{Open questions}
+
+What is the optimal leading constant for
+the largest possible common order? Our bounds leave a range from
+$1/6$ to $1/2$, or from $1/6$ to $1/4$ if a shortest path uses
+every state. How large can $C_1(T)$ be for a general real-spectrum
+generator of size $n$? It grows only linearly on our examples.
+The contact proof gives a quadratic upper bound in general because
+it controls all coordinates at once. The proof also gives no lower
+bound on the gaps between rates. The small rational scales in
+the construction are chosen successively for each fixed $n$.
+
+\section*{Code and verification}
+
+The \href{https://github.com/Krymonota/coxian-order}{companion repository
+\texttt{Krymonota/coxian-order}} contains the \TeX{} source, arithmetic
+checks and Lean files.
+\IfFileExists{./revision.tex}{\input{./revision}\space}{}
+The Python checks use rational arithmetic for the five-state
+example, the initial matrices, the coefficient calculations
+and Appendix~\ref{app:seven}. Integer calculations reproduce
+Table~\ref{tab:orders} and Figure~\ref{fig:choices}.
+
+The Lean theorem \texttt{Coxian.Greedy.common\_serial} starts from
+a positive list of rates annihilating the exit column. It gives
+a sorted list with nonnegative normalized weights, the resolvent
+identity and length bounds by the number of negative runs and
+by $d+n\floor{(d-1)/2}$. The theorem
+\texttt{Coxian.Cut.extra\_count} proves the four-test obstruction
+in Lemma~\ref{lem:cut} after translating all nodes by $1/2$.
+The formal proofs do not cover the spectral reduction, the path
+interpretation, the attachment limits or the matching upper bounds
+for mixtures.
+
+The paper, figures and \TeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The code is licensed under the
+\href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+
+\paragraph{Contributions and use of AI.}
+I chose to pursue the question of how many states a waiting-time
+model needs. I reviewed intermediate results, directed the work
+as it developed, suggested using Lean and asked for independent
+checks of the proofs and prior literature.
+
+OpenAI Codex, including GPT-6.3 Astra, developed the construction
+and proofs, searched the literature, wrote the code and drafted
+the manuscript. Separate runs of Codex checked the arguments,
+calculations and references.
+
+I read the final manuscript and understand the main results and
+the ideas behind the proofs. I did not independently verify every
+proof step, calculation or line of Lean code. I take responsibility
+for the paper.

@@ -1,0 +1,15 @@
+/.build/
+/lean/.lake/
+/dist/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store
+/paper/*.aux
+/paper/*.fls
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+/paper/*.synctex.gz
+/paper/*.fdb_latexmk
+/paper/revision.tex

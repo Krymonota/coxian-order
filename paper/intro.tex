@@ -1,0 +1,179 @@
+\section{One chain for many starting conditions}
+
+Suppose a job can return to an earlier stage of service. We want
+a model that passes through its stages only once and gives the
+same distribution of the time to completion. The new model may
+start partway through its list of stages. For different types of
+jobs we can change the probabilities of choosing each starting
+stage. How much does it cost to keep the stages and their rates
+the same for all types?
+
+For one of the chains constructed below, the original model has
+30 transient states. Whatever distribution we choose for the starting
+state, we can reproduce its waiting time with at most 56 stages and
+no returns. Two starting distributions can already require 80 stages
+together. Nine can force 162, and 162 suffice for all possible starts.
+Table~\ref{tab:orders} gives the intermediate values.
+
+\begin{table}[htbp]
+\centering
+\caption{The largest minimum size for $p$ starts on the same
+30-state chain. Each row of starting probabilities may change
+in the new model. The transition rates must be shared.}
+\label{tab:orders}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Number of starts $p$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+States needed & 56 & 80 & 100 & 118 & 132 & 144 & 152 & 158 & 162\\
+Increase at this step & 26 & 24 & 20 & 18 & 14 & 12 & 8 & 6 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The cost of sharing a generator}
+
+Let $T$ be an $n$ by $n$ transient subgenerator. Its off-diagonal
+entries are nonnegative, its eigenvalues have strictly negative real
+parts and its exit column $b=-T\one$ is nonnegative, where $\one$
+is the column of ones. A \emph{start} is a probability row $\alpha$
+on the transient states. Its absorption time has density and Laplace
+transform
+\[
+ t\longmapsto \alpha\exp(tT)b,\qquad
+ G_\alpha(z)=\alpha G(z),\qquad G(z)=(zI-T)^{-1}b .
+\]
+This is a phase-type (PH) law. There is no initial mass at absorption.
+
+A subgenerator is \emph{acyclic} if the transient states can be
+ordered so that every jump goes forward. For starts
+$\alpha_1,\ldots,\alpha_p$, let $L_T(\alpha_1,\ldots,\alpha_p)$ be
+the least number of transient states in one acyclic chain
+that reproduces their laws, each with its own start. We count
+neither the absorbing state nor the choice of a starting distribution.
+Write
+\[
+ C_p(T)=\max_{\alpha_1,\ldots,\alpha_p}
+             L_T(\alpha_1,\ldots,\alpha_p),\qquad C(T)=C_n(T).
+\]
+Throughout the main results $T$ has real spectrum. Finiteness will
+follow from the construction below. A chain that works for the $n$
+coordinate starts works for all their mixtures by linearity. Thus
+$C(T)$ is the least size for \emph{all} starts at once, and
+$C_p(T)=C(T)$ for $p\ge n$. In contrast, $C_1(T)$ allows a fresh
+chain for every start.
+
+\begin{theorem}[Uniform upper bound]\label{th:upper}
+Every $n$-state transient subgenerator with real spectrum satisfies
+\[
+                         C(T)\le n\ceil{n/2}.
+\]
+If some starting state needs at least $n$ holding times to reach
+absorption, then $C(T)\le\floor{(n+1)^2/4}$.
+\end{theorem}
+
+For the converse we give an exact formula on one family. Form
+a list of integers $t_n,t_{n-3},\ldots,t_{n_0}$, stopping at
+$n_0\in\{4,5,6\}$, by setting
+\begin{equation}\label{eq:cost}
+ t_n=\begin{cases}
+     n-2 & 4\le n\le6,\\
+     2\floor{(n-3)/2} & n\ge7 .
+     \end{cases}
+\end{equation}
+There are $g_n=\floor{(n-1)/3}$ entries, strictly decreasing.
+Let $B_n(p)$ be the sum of the first $\min(p,g_n)$ entries, with
+$B_n(0)=0$. For instance the last row of Table~\ref{tab:orders}
+is the list for $n=30$, taking 30 as the baseline for the first
+increment.
+
+\begin{theorem}[Exact costs on one family]\label{th:profile}
+For each $n\ge4$ there is an irreducible rational transient
+subgenerator $T_n$ with simple real spectrum and only one positive
+entry in $-T_n\one$ such that, simultaneously for all $p\ge1$,
+\begin{equation}\label{eq:profile}
+                     C_p(T_n)=n+B_n(p).
+\end{equation}
+Coordinate starts attain each maximum. In particular,
+\[
+ C_1(T_n)=n+t_n<2n,\qquad
+ C(T_n)=2+\floor{\frac{n^2+2n+3(n\bmod 2)}6}.
+\]
+The least number of starts that can force $C(T_n)$ is $g_n$,
+even when we allow arbitrary initial mixtures.
+\end{theorem}
+
+It follows that the largest possible $C(T)$ in dimension $n$ has
+order $n^2$. The examples in Theorem~\ref{th:profile} also meet
+the additional path condition in Theorem~\ref{th:upper}. We do
+not determine the optimal leading constant, even under this condition.
+The entire formula \eqref{eq:profile} also holds on a nonempty
+open set of matrices with \emph{all} transition and exit rates
+positive, by Corollary~\ref{cor:open}. These latter examples no
+longer have the long shortest path.
+
+\subsection{What was known}
+
+A generator that represents every law of a given generator is
+called a \emph{PH-majorant}. This question goes back to
+O'Cinneide~\cite{OC89}. See also He and Zhang~\cite[Section~2]{HZ07}.
+For individual laws, O'Cinneide studied the connection between
+real poles, bidiagonal representations and triangular
+order~\cite{OC91,OC93}. He and Zhang~\cite[Theorem~5.1]{HZ07}
+established existence of a common Coxian representation for
+real-spectrum generators. Horv\'ath and Telek~\cite{HT} gave a
+constructive proof of the PH characterization theorem. For
+irreducible reversible transient dynamics the original $n$
+Dirichlet rates already suffice for all starts
+\cite[Theorem~1.2]{Miclo}. See also \cite[Theorem~4]{HZX}.
+
+The question of size is distinct from existence. For one law
+with three distinct real poles, \'Eltet\H{o} and Vaderna~\cite{EV}
+construct triangular representations of minimal order on
+specified subsets of this class. He and Zhang
+\cite[Sections~5 and 7]{HZ08} studied minimal representations
+of one law and discussed the need for an upper bound.
+He, Zhang and Xue~\cite[Sections~4 and 5]{HZX} distinguish the
+orders produced by their algorithms from the least order of a
+Coxian PH-majorant. Their quadratic bound for the algorithm CA-I
+assumes successful termination. In Section~\ref{sec:example}
+we give a five-state generator for which CA-I reaches its failure
+step. Theorem~\ref{th:upper} uses a different rule that always
+terminates. The bound uses the dimension of a Markov representation.
+A rational transform of degree $n$ alone does not supply that input.
+For example, He and Zhang~\cite[Example~1, p.~187]{HZ08} report
+order 31 for a three-dimensional representation. Its initial
+row $\alpha_9$ has a negative entry, so it is not a starting
+distribution on those three states.
+
+Why maximize over mixtures? In He and Zhang's
+Example~4.1~\cite{HZ09}, two laws each have acyclic order five,
+but their equal mixture has order six. A chain for both must
+also represent that mixture. In fact their two lists share four
+mandatory factors, so merging them gives a common list of length
+six. The gap in this example disappears if one compares with
+the hardest mixture. In Theorem~\ref{th:profile} the ratio
+$C(T_n)/C_1(T_n)$ still grows linearly with $n$ after that comparison.
+
+\subsection{How the bounds arise}
+
+An acyclic chain can be described by a list of rates and nonnegative
+weights. The poles of the transforms force some of these rates.
+The other rates are needed to make the weights nonnegative. We
+first derive the list test and then give a rule for adding rates.
+Each extra rate makes at least one positive coefficient zero.
+If several vanish at once, we count just one of them. Sign changes
+in the original coefficient rows bound the total count.
+
+For the lower bound we attach three states at a time. The three
+new states create an obstruction that can force many more than
+three new phases. Four consecutive coefficients detect the
+obstruction. To add the costs from different steps we separate
+their time scales. The last part of the proof gives matching lists
+even when each start mixes states from several scales. The groups
+it may use can differ from one start to the next. In this case
+the exact worst-case cost is given by a matching, as illustrated
+in Figure~\ref{fig:choices}. Appendix~\ref{app:seeds} gives the
+three initial matrices. Appendix~\ref{app:seven} works out a
+seven-state example with explicit rational rates.

@@ -1,0 +1,123 @@
+\section{Why the extra rates add up}\label{sec:lower}
+
+Two facts make the construction work. The new designated coordinate
+forces many extra nodes on the fast scale. After we remove that scale,
+any list serving old starts must still solve the old problem.
+
+\subsection{Four tests for a cubic}
+
+\begin{lemma}[The cut at $\rho$]\label{lem:cut}
+Every feasible sorted list for the designated head coordinate
+has at least $t_n=2\floor{m/2}$ extra nodes at or below $\rho$.
+\end{lemma}
+
+\begin{proof}
+Mark one copy of each true root, all of which are required by
+\eqref{eq:chosen}. Cut the list just after all nodes at or below
+$\rho$, including any ties. Let $E$ be the product of $z-y$ over
+extras up to the cut. Let $L$ be the monic product over the remaining
+true roots. By Lemma~\ref{lem:roots} its degree is
+\[
+             M=\begin{cases}m+1&m\text{ even},\\m&m\text{ odd}.\end{cases}
+\]
+In both cases $M\ge5$ and $t_n=M-1$.
+
+Multiply the transform by the prefix at the cut. By \eqref{eq:chosen}
+its strictly proper part, up to a positive constant, is
+\begin{equation}\label{eq:cut}
+           F(z)=\sum_{L(r)=0}\frac{E(r)}{Q(r)L'(r)(z-r)} .
+\end{equation}
+The factors for the removed true roots have canceled out of the
+residues. Suppose $\deg E\le M-2$. Then $QF-E/L$ has no finite pole
+and is a polynomial. In particular
+\[
+                       \coef QF=\coef E/L=0 .
+\]
+
+Let $u,v,w$ be the next three nodes, all strictly above $\rho$.
+The four polynomials
+\[
+         1,\qquad z-u,\qquad (z-u)(z-v),\qquad (z-u)(z-v)(z-w)
+\]
+give four further tests, starting with the test at the cut itself.
+For each such $P$, feasibility means $\coef PF\ge0$. The expansion
+of $Q$ in this basis has four strictly positive coefficients.
+Indeed $Q$ and its first three derivatives are positive to the right
+of $\rho$, so all the corresponding divided differences are positive,
+also at repeated nodes. Their positive combination $\coef QF$ is zero.
+All four tests must therefore vanish.
+
+By triangularity the first four terms of $F$ at infinity vanish,
+so $F=O(z^{-5})$. The polynomial $QF-E/L$ now tends to zero and
+is identically zero. Evaluate at either nonreal root of $Q$.
+The left side of $QF=E/L$ vanishes there, and the right side is
+nonzero because $E$ and $L$ have only real roots. This contradiction
+proves the lemma.
+\end{proof}
+
+All eigenvalues of the new matrix are real. The nonreal pair used
+in the proof belongs to the isolated head, before the return from
+the old block is connected.
+
+\subsection{Removing a fast scale}
+
+\begin{lemma}\label{lem:remove}
+Fix a nonempty collection of old designated coordinates requiring
+at least $K$ phases together in the old system. For sufficiently
+small $\delta$ they require at least $K+3$ in the new system.
+Including the designated head coordinate raises this lower bound
+to $K+3+t_n$.
+\end{lemma}
+
+\begin{proof}
+Suppose shorter lists exist along a sequence $\delta\downarrow0$.
+All true roots are visible. Delete any trailing extras above
+the largest true root. Pass to a subsequence of fixed length and
+fixed positions of marked true roots. After division by $\delta$
+each node has a limit in $[-\infty,0]$, passing to another
+subsequence. The limits that are finite are strictly negative, since
+even the largest node divided by $\delta$ tends to $\mu_m<0$.
+
+In the sorted list, nodes going to $-\infty$ in these units form
+an initial segment. It contains the three fast true roots. When
+we include the head coordinate it also contains at least $t_n$
+extras by Lemma~\ref{lem:cut}. Thus fewer than $K$ nodes have finite
+limits. They include all $m$ old roots in the limit.
+
+Let $E_\delta$ be the product over the extras in the initial segment,
+in the original units. Put $L_\delta(x)=\prod_{l=1}^m(x-x_l)$.
+Let $V_{j,\delta}(x)$ be the product over the first $j$ nodes of
+the remaining list in the divided units. Test old row $i$ after
+the initial segment and these $j$ further nodes. Upon division by
+the positive number $E_\delta(0)\delta^j$, its coefficient is
+\begin{equation}\label{eq:remove}
+ [x^{-1}]\,V_{j,\delta}(x)
+       \frac{E_\delta(\delta x)}{E_\delta(0)}
+       \frac{N_i(x)}{L_\delta(x)} .
+\end{equation}
+To see this, cancel the three fast factors in \eqref{eq:oldres},
+set $z=\delta x$ and use
+$[x^{-1}]f(\delta x)=\delta^{-1}[z^{-1}]f(z)$.
+
+Every factor in $E_\delta(\delta x)/E_\delta(0)$ tends coefficientwise
+to one, even for an extra node that tends to zero more slowly than
+$\delta$. Extraction in \eqref{eq:remove} is continuous in the
+coefficients by polynomial division with a monic denominator of
+fixed degree. Thus every prefix test on the finite limiting list
+is nonnegative for the chosen old coordinates. The list clears
+their denominators. This contradicts the old lower bound $K$.
+\end{proof}
+
+The initial group alone forces $n_0+t_{n_0}$ phases from its
+designated state by Appendix~\ref{app:seeds}. For any nonempty
+selection of groups, induction now gives a lower bound of $n$
+plus the sum of their costs for their designated states. When the
+new head is the only selected group, use Lemma~\ref{lem:cut} and
+visibility of all $n$ poles directly.
+
+Given a matching of weight $M$, take the designated starts of
+its matched groups. They force $n+M$ states together. The
+unmatched rows cannot reduce this number, proving the lower
+half of Theorem~\ref{th:groups}. Only the set of matched groups
+matters for this argument. There are finitely many such sets,
+independently of the number of rows.

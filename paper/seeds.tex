@@ -1,0 +1,185 @@
+\section{The initial matrices of sizes four, five and six}\label{app:seeds}
+
+One construction gives all three bases for the induction.
+Use zero-based indices, let $\ell=n_0-2\in\{2,3,4\}$, and put
+$d=1000$, $h=d^{-2}$. Let $J_0$ be the adjacency matrix of a path
+on $\ell$ vertices, with ones on both adjacent diagonals and zero
+elsewhere. Start with the block $J=J_0-dI$ and add two coordinates.
+Outside $J$ the only nonzero entries of the matrix $H$ are
+\[
+  H_{\ell-1,\ell}=h,\qquad
+  H_{\ell-1,\ell+1}=H_{\ell,\ell-1}=1,\qquad
+  H_{\ell,\ell}=2,\qquad H_{\ell+1,\ell}=3 .
+\]
+For example, before the final shift the four-state matrix is
+\[
+                 \begin{pmatrix}
+                   -d&1&0&0\\1&-d&h&1\\0&1&2&0\\0&0&3&0
+                 \end{pmatrix}.
+\]
+The actual matrix used in Section~\ref{sec:construction} is $H-3I$.
+We work before the shift and translate every node by $-3$ at the
+end, so that each factor $H-yI$ is unchanged. The matrix is
+irreducible and has the required subdiagonal structure.
+
+\subsection{Locating all the poles}
+
+Let $Q_i$ be the leading principal determinant of size $i$ of
+$zI-J$, with $Q_0=1$, and write $Q=Q_\ell$. Put $D=\det(zI-H)$
+and $G=(zI-H)^{-1}e_0$. Elimination of the last two coordinates gives
+\begin{align}
+ D&=z(z-2)Q-(3+hz)Q_{\ell-1},\label{eq:seedD}\\
+ G_\ell&=z/D,\qquad G_{\ell+1}=3/D,\notag\\
+ G_i&=[(zI-J)^{-1}]_{i,0}
+        +\frac{(3+hz)Q_i(z)}{Q(z)D(z)},\qquad 0\le i<\ell .
+                                                        \label{eq:seedN}
+\end{align}
+Indeed the feedback at the last path vertex is
+$g(z)=(3+hz)/(z(z-2))$. The entries of the path resolvent from
+the first vertex to the last and from the last to $i$ are
+$1/Q$ and $Q_i/Q$ by expansion of the cofactors.
+
+Let $\lambda_1<\cdots<\lambda_\ell$ be the eigenvalues of $J_0$,
+and $\beta_i=-d+\lambda_i$. For $\ell=2,3,4$ the lists are
+\[
+ (-1,1),\qquad(-\sqrt2,0,\sqrt2),\qquad
+ (-\varphi,-1/\varphi,1/\varphi,\varphi),
+ \qquad \varphi=(1+\sqrt5)/2.
+\]
+We claim there is one low root in each interval
+$(\beta_i,\beta_i+\Delta)$, with $\Delta=1/300000$.
+For $-2\le w=z+d\le2$,
+\[
+                     0<g(z)<3/[(d-2)d]<\Delta .
+\]
+The $i$th eigenvalue of $J_0+g(w-d)e_{\ell-1}e_{\ell-1}\T$ lies
+in $[\lambda_i,\lambda_i+\Delta)$ by the min-max principle.
+The left endpoint is excluded because consecutive path determinants
+have no common root, by the recurrence
+$Q_i=(z+d)Q_{i-1}-Q_{i-2}$. This continuous eigenvalue crosses
+$w$ between $\lambda_i$ and $\lambda_i+\Delta$, giving the claim
+by \eqref{eq:seedD}.
+
+On $[-1,3]$ we have $Q>0$ and
+$0<Q_{\ell-1}/Q\le1/(d-3)$ by the norm of the path resolvent.
+The signs of $D$ at $-1,0,2,3$ are $+,-,-,+$, respectively.
+Thus the two high roots satisfy $-1<u<0<2<v<3$. All roots are
+now accounted for and are simple. After the shift all are negative.
+Since no root of $Q$ is a root of $D$, the numerator $N_i=DG_i$
+for $i<\ell$ has at each true root $z$ the value
+\begin{equation}\label{eq:values}
+                     N_i(z)=\frac{(3+hz)Q_i(z)}{Q(z)}.
+\end{equation}
+In particular coordinate zero sees all the poles.
+
+\subsection{The lower bound from the first coordinate}
+
+Put $L=-d+3$. On $[-1,3]$,
+\[
+ \frac{\dd}{\dd z}\log\frac{Q(z)}{(3+hz)(z-L)^{\ell-1}}
+ \ \ge\ \frac{\ell}{d+5}-\frac{\ell-1}{d-4}
+                       -\frac1{2d^2}>0 .
+\]
+Here each path root is within two of $-d$. Integrating from $u$
+to $v$ gives
+\[
+            \frac{N_0(u)}{N_0(v)}>
+               \left(\frac{v-L}{u-L}\right)^{\ell-1}.
+\]
+Stop a candidate sorted list after the final low root and all its
+ties. Let $E$ be the product over extra factors already used.
+For every such node $y$,
+$(v-y)/(u-y)\le(v-L)/(u-L)$ since $y<L$.
+If there are at most $\ell-1$ extras in this prefix, its coefficient
+is therefore
+\[
+                  \frac{E(v)N_0(v)-E(u)N_0(u)}{v-u}<0 .
+\]
+This follows by canceling the low poles and summing the two remaining
+residues. It rules out a list shorter than $n_0+\ell$.
+
+\subsection{Lists for all allowed starting indices}
+
+For rows supported on indices at least $r=0$ or $1$ use the true
+nodes and the extras
+\[
+                 \beta_1,\ldots,\beta_{\ell-1},\quad
+                 \beta_\ell-1/10.
+\]
+For $2\le r\le\ell+1$ use the first $e=\ell+1-r$ unmodified
+$\beta_i$ as extras. Write $E$ for the extra product and $e=\deg E$
+in both cases. The lengths are precisely $U(n_0,r)$ from
+\eqref{eq:scalar}. We check strict positivity in every required
+coordinate from its first reachable degree.
+
+\paragraph{Before all low factors have been used.}
+Here $j<\ell+e$, so $j\le7$. Work in $w=z+d$ and apply the prefix
+to $H+dI$. In the power expansion separate paths that stay in
+the first $\ell$ coordinates from those that visit a high coordinate.
+For paths of the first type the matrix is $J_0$. First replace
+the translated low true roots by the $\lambda_i$. On the pure
+path the positive parts of the true prefix columns are
+\[
+ \begin{array}{c|cccc}
+ \ell & j=0 & j=1 & j=2 & j=3\\ \hline
+ 2 &(1)&(1,1)&&\\
+ 3 &(1)&(\sqrt2,1)&(1,\sqrt2,1)&\\
+ 4 &(1)&(\varphi,1)&(2,\sqrt5,1)&(1,\varphi,\varphi,1).
+ \end{array}
+\]
+They follow by multiplication. All other entries are structural
+zeros. By \eqref{eq:insert} adding each extra preserves the previous
+lower bounds and multiplies the last column by the gap to the largest
+path root. These gaps are at least one except for a single possible
+gap of $1/10$. Every reached entry is therefore at least $1/10$.
+
+Restoring the actual low roots changes each sorted node by at most
+$\Delta$, even at ties. Every factor on $J_0$ has maximum absolute
+row sum at most four. By telescoping, a product of $j\ge1$ factors
+changes by at most
+\[
+                        j4^{j-1}\Delta\le 7\cdot4^6/300000<1/10 .
+\]
+The strict signs persist. The proof with no extras also gives the
+initial sign condition, since $1+(n_0\bmod 2)<\ell$.
+
+For a fixed output let $b_k$ be the weight of the length-$k$ paths
+in $(H+dI)^ke_0$ visiting a high coordinate. All entries of $H+dI$
+are nonnegative. Insert a self-loop just after the first high visit.
+The loop has weight at least $d$ and the operation is injective by
+deleting that loop, so $b_{k+1}\ge d b_k$. Every translated low node
+has absolute value at most two. The visiting contribution of a monic
+prefix of degree $j$ is consequently at least
+\[
+             b_j-\sum_{k<j}\binom jk2^{j-k}b_k
+                    \ \ge\ b_j\big[2-(1+2/d)^j\big]\ge0 .
+\]
+It is positive if $b_j>0$, as is the case at every reachable high
+output by the subdiagonal path and the available loops.
+
+\paragraph{The final two tests.}
+For a numerator $N$ these are
+\[
+            \frac{E(v)N(v)-E(u)N(u)}{v-u},\qquad E(v)N(v).
+\]
+For $N(z)=z$ the signs follow from $u<0<v$ and positivity of $E$
+at both roots. For $N(z)=3$ observe that each extra factor is
+positive and strictly increasing on $[u,v]$. Thus $E(v)>E(u)$ if
+$E$ is nonconstant. With $E=1$ the first test is zero, one step
+before the last coordinate is reached.
+
+For a required low coordinate $i$ use \eqref{eq:values}.
+When $e+i\ge\ell+1$, on $[-1,3]$ we have
+\[
+ \frac{\dd}{\dd z}\log\frac{E(z)(3+hz)Q_i(z)}{Q(z)}
+      \ \ge\ \frac{\ell+1}{d+5}-\frac{\ell}{d-3}>0 .
+\]
+For the only other case, $i=0$ and $e=\ell$, the ratio
+$E/Q=(z-\beta_\ell+1/10)/(z-\beta_\ell)$ makes the logarithmic
+derivative at least
+\[
+                       \frac1{3d^2+3}-\frac1{10(d-3)^2}>0.
+\]
+Thus both tests are positive whenever required. Taking the smallest
+of the finitely many positive entries gives the margin
+\eqref{eq:margin} and completes the initial cases.

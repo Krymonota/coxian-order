@@ -1,0 +1,21 @@
+% Every state has only one possible successor.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(111,18)
+  \newcommand{\stage}[2]{%
+     \put(#1,6){\circle{9}}%
+     \put(#1,6){\makebox(0,0){\small $#2$}}}
+  \newcommand{\hold}[2]{%
+     \put(#1,11){\makebox(0,0){\small $#2$}}}
+  \stage{6}{N} \stage{45}{3} \stage{68}{2} \stage{91}{1}
+  \put(10.5,6){\vector(1,0){10}}
+  \put(25,6){\makebox(0,0){$\cdots$}}
+  \put(30,6){\vector(1,0){10.5}}
+  \put(49.5,6){\vector(1,0){14}}
+  \put(72.5,6){\vector(1,0){14}}
+  \put(95.5,6){\vector(1,0){9}}
+  \put(106,6){\makebox(0,0)[l]{\small Exit}}
+  \hold{15}{-y_N} \hold{56}{-y_3}
+  \hold{79}{-y_2} \hold{101}{-y_1}
+\end{picture}
+\end{center}

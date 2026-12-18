@@ -1,0 +1,47 @@
+% Same starts and groups in both panels. Only the edge from B to 26 changes.
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(132,41)
+\newcommand{\choices}{%
+  \put(7,38){\makebox(0,0){\small Start}}
+  \put(47,38){\makebox(0,0){\small Group cost}}
+  \put(7,30){\makebox(0,0){$A$}}
+  \put(7,18){\makebox(0,0){$B$}}
+  \put(7,10){\makebox(0,0){$C$}}
+  \put(47,34){\makebox(0,0){$24$}}
+  \put(47,26){\makebox(0,0){$26$}}
+  \put(47,18){\makebox(0,0){$20$}}
+  \put(47,10){\makebox(0,0){$4$}}
+  \thinlines
+  \put(15,30){\line(6,1){24}}
+  \put(15,30){\line(6,-1){24}}
+  \put(15,18){\line(1,0){24}}
+  \put(15,18){\line(3,-1){24}}
+  \put(15,10){\line(3,1){24}}
+  \put(15,10){\line(1,0){24}}}
+\put(3,0){\begin{picture}(54,41)
+  \choices
+  \thicklines
+  \put(15,30){\line(6,-1){24}}
+  \put(15,18){\line(1,0){24}}
+  \put(15,10){\line(1,0){24}}
+  \put(27,2){\makebox(0,0){\small $30+26+20+4=80$}}
+\end{picture}}
+\put(75,0){\begin{picture}(54,41)
+  \choices
+  \thicklines
+  \put(15,30){\line(6,1){24}}
+  \put(15,18){\line(3,1){24}}
+  \put(15,10){\line(3,1){24}}
+  \put(27,2){\makebox(0,0){\small $30+24+26+20=100$}}
+\end{picture}}
+\end{picture}
+\caption{Three starts on the chain of Table~\ref{tab:orders}.
+Lines give the allowed groups. Thick lines show a maximum weight
+matching. On the left only $A$ can use either of the two most
+expensive groups. Allowing $B$ to use 26 lets $A$ take 24 and
+$C$ take 20. The matched costs replace 4 by 24, increasing
+the order from 80 to 100.}
+\label{fig:choices}
+\end{figure}

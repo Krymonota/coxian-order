@@ -1,0 +1,58 @@
+% A4 preprint layout shared by the mathematical papers.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=30mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\AuthorName},
+            pdfsubject={\PaperSubject},pdfkeywords={\Keywords}}
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+
+\linespread{1.05}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\allowdisplaybreaks[2]
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\RunningTitle}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\TitleBlock}[1]{%
+  \thispagestyle{plain}
+  \begin{center}
+    {\LARGE\bfseries #1\par}
+    \vspace{0.85em}
+    {\large\AuthorName\par}
+    \vspace{0.2em}
+    {\small\Affiliation\par}
+    {\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\quad
+      \href{https://orcid.org/\AuthorID}{ORCID \AuthorID}\par}
+    \vspace{0.45em}
+    {\small\PaperDate\par}
+  \end{center}%
+}
+\newcommand{\Classifications}{%
+  \par\smallskip
+  \noindent\textit{Keywords.} \Keywords.\par
+  \noindent\textit{2020 Mathematics Subject Classification.} \MSC.\par
+}

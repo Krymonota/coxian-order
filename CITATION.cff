@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript. To identify a computation, include the Git revision."
+type: software
+title: "Proofs and calculations for The quadratic cost of a common acyclic phase-type representation"
+authors:
+  - family-names: Gerstner
+    given-names: Niklas Friedrich
+    orcid: "https://orcid.org/0009-0003-0572-2408"
+repository-code: "https://github.com/Krymonota/coxian-order"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "The quadratic cost of a common acyclic phase-type representation"
+  authors:
+    - family-names: Gerstner
+      given-names: Niklas Friedrich
+      orcid: "https://orcid.org/0009-0003-0572-2408"
+  year: 2026
+  license: CC-BY-4.0
+  url: "https://github.com/Krymonota/coxian-order"
